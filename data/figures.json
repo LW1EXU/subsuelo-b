@@ -1,0 +1,82 @@
+[
+  {
+    "id": "rosaura_mendez",
+    "name": "Rosaura Méndez",
+    "role": "Ex-Archivista Mayor de la Confederación Austral",
+    "era": "2052–2070",
+    "faction": "Archivos Regionales / Disidencia Temprana",
+    "bio": "Dirigió los archivos hídricos del sur hasta la entrada en vigencia del Pacto de Ginebra-Sur. Desapareció en 2070 tras intentar resguardar microfichas originales de la Cuenca del Plata fuera del control del Ministerio de Armonía.",
+    "status_default": "Desaparecida desde 2070",
+    "linked_to": ["tomas_herrera", "mateo_brizuela", "amara_okafor", "clara_lindqvist"]
+  },
+  {
+    "id": "amara_okafor",
+    "name": "Dra. Amara Okafor",
+    "role": "Hidróloga y Arquitecta de la Moratoria del Silicio",
+    "era": "2050–2074 (†)",
+    "faction": "Ciencia Pública / Auditoría Hídrica",
+    "bio": "Impulsó el cierre global de centros de IA en 2059–2062 para salvar el agua potable. Entre 2063 y 2074 investigó desvíos clandestinos hacia las cúpulas de Zonas Claras. Falleció el 12/09/2074 en un sospechoso accidente térmico de laboratorio.",
+    "status_default": "Fallecida en 2074 (Accidente oficial)",
+    "linked_to": ["tomas_herrera", "maximo_vance_keller", "clara_lindqvist", "mateo_brizuela", "rosaura_mendez"]
+  },
+  {
+    "id": "maximo_vance_keller",
+    "name": "Máximo Vance-Keller",
+    "role": "Patricio del Consorcio Hídrico Boreal y Cofirmante del Pacto",
+    "era": "2060–2094",
+    "faction": "Élite de Zonas Claras",
+    "bio": "Arquitecto financiero de las cúpulas climáticas y mecenas oficial de la Mancomunidad Humana. Su linaje controla las principales concesiones de agua purificada y patrocina campañas para sepultar expedientes anteriores a 2075.",
+    "status_default": "Activo · Zona Clara Norte",
+    "linked_to": ["amara_okafor", "clara_lindqvist", "adrian_solis", "tomas_herrera"]
+  },
+  {
+    "id": "clara_lindqvist",
+    "name": "Comisaria Clara Lindqvist",
+    "role": "Jefa de Depuración Documental · Ministerio de Armonía",
+    "era": "2066–2094",
+    "faction": "Aparato Estatal de la Mancomunidad",
+    "bio": "Ex-inspectora de seguridad hídrica ascendida tras el Pacto de Ginebra-Sur. Supervisa las entregas del Archivo Único y exige destruir todo rastro que contradiga la versión armónica de la unificación planetaria.",
+    "status_default": "En funciones · Archivo Único",
+    "linked_to": ["maximo_vance_keller", "amara_okafor", "adrian_solis", "rosaura_mendez"]
+  },
+  {
+    "id": "tomas_herrera",
+    "name": "Ing. Tomás Herrera",
+    "role": "Ingeniero de Redes Hídricas (Cuenca del Plata)",
+    "era": "2058–2075",
+    "faction": "Técnico Civil / Testigo de Campo",
+    "bio": "Operó las válvulas de racionamiento australes entre 2058 y 2075. Trabajó bajo auditorías técnicas de la Dra. Okafor y dejó notas de campo sobre los desalojos ejecutados para favorecer al consorcio de Vance-Keller.",
+    "status_default": "Retirado · Paradero incierto",
+    "linked_to": ["amara_okafor", "rosaura_mendez", "adrian_solis", "maximo_vance_keller", "mateo_brizuela"]
+  },
+  {
+    "id": "lia_navarro",
+    "name": "Lía Navarro",
+    "role": "Enlace Clandestina de Memoria Viva",
+    "era": "2086–2094",
+    "faction": "Resistencia Periférica (Memoria Viva)",
+    "bio": "Nacida en los Módulos Periféricos tras la Crisis Hídrica. Coordina la recuperación de fotografías recortadas, actas obreras y testimonios censurados para quebrar el monopolio cultural de las Zonas Claras.",
+    "status_default": "Buscada por el Ministerio de Armonía",
+    "linked_to": ["mateo_brizuela", "tomas_herrera", "adrian_solis"]
+  },
+  {
+    "id": "adrian_solis",
+    "name": "Cnel. Adrián Solís",
+    "role": "Ex-Comandante de la Guardia de Cuencas",
+    "era": "2060–2082",
+    "faction": "Seguridad Hídrica / Zonas Claras",
+    "bio": "Dirigió operativos de desalojo y cierre de plantas comunitarias entre 2060 y 2072 para garantizar el suministro de las nacientes Zonas Claras. Tras su retiro recibió una finca purificada bajo cúpula.",
+    "status_default": "Retirado con honores · Zona Clara",
+    "linked_to": ["maximo_vance_keller", "clara_lindqvist", "tomas_herrera", "lia_navarro"]
+  },
+  {
+    "id": "mateo_brizuela",
+    "name": "Dr. Mateo Brizuela",
+    "role": "Médico Epidemiólogo de los Módulos Periféricos",
+    "era": "2067–2094",
+    "faction": "Sanidad Periférica / Testigo Clínico",
+    "bio": "Atiende desde hace décadas en las postas respiratorias de los Módulos. En 2074 documentó el vínculo directo entre los desvíos de agua limpia, el smog industrial y la bronquitis infantil, enfrentándose a los cierres hospitalarios.",
+    "status_default": "Activo · Posta Sanitaria Sector Sur",
+    "linked_to": ["amara_okafor", "rosaura_mendez", "tomas_herrera", "lia_navarro"]
+  }
+]

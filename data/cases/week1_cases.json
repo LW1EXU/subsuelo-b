@@ -1,0 +1,557 @@
+{
+  "week": 1,
+  "gazette_opening": {
+    "date": "Lunes · Semana 1 · Año 26 de la Mancomunidad (2094)",
+    "headline": "VEINTISÉIS AÑOS DE ARMONÍA HÍDRICA BAJO LOS CINCO ANILLOS",
+    "body_elite": "La Gaceta de las Zonas Claras celebra la apertura del ciclo de depuración en el Archivo Único. Gracias a la generosidad de los consorcios fundadores, los antiguos archivos territoriales pasan a custodia definitiva para proteger la paz común contra nostalgias separatistas.",
+    "body_workers": "El Pulso de los Módulos (hoja suelta): Subió otra vez la cuota de agua gris y en la farmacia del Módulo 9B no entraron inhaladores para los pibes con bronquitis. Dicen que en el Subsuelo B todavía caen papeles de antes del 68. Ojalá quien agarre el sello no tenga manos de goma.",
+    "directive": "Directiva del Subsuelo B: Verifique fechas (DD/MM/AAAA), sellos pre y post-2068, rastros anacrónicos de IA y vínculos entre figuras históricas. Toda duda fundada debe ir a RESERVA SECRETA."
+  },
+  "cases": [
+    {
+      "id": "w1_c01_nota_mendez",
+      "week_min": 1,
+      "requires_figures": [],
+      "introduces_figures": ["rosaura_mendez", "tomas_herrera", "mateo_brizuela"],
+      "linked_figures": ["rosaura_mendez", "tomas_herrera", "mateo_brizuela", "amara_okafor"],
+      "is_anchor": true,
+      "code": "MH-69-0108",
+      "doc_type": "letter",
+      "visitor_type": "chute",
+      "speaker": "Tubo Neumático · Subsuelo B",
+      "dialogue": "El cilindro metálico golpea la rejilla con un ruido seco. Rinaldi te dejó una nota en lápiz al margen de la bandeja: «Primer turno, pibe. Si no cierra del todo, mandalo a Reserva antes de quemar algo útil».",
+      "org": "Archivo Regional Austral (En Transición)",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "22/05/2069",
+      "title": "Nota Reservada: Custodia de Microfichas de Cuenca Austral",
+      "pages": [
+        "Al Ing. Tomás Herrera y al Dr. Mateo Brizuela:\n\nAntes de que el Ministerio de Armonía selle los depósitos del sur, les ruego resguardar las cajas 14 a 19 de la Cuenca Austral. Contienen mediciones de caudal y un borrador técnico de la Dra. Okafor que no debe perderse en Ginebra-Sur.\n\nNo adjunto los folios principales por seguridad del correo. Falta aún el contrarregistro oficial de recepción."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Rosaura Méndez · Archivista Mayor Austral",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello y código 2069 válidos",
+          "match_text": "22/05/2069",
+          "is_anomaly": false,
+          "note": "Fecha posterior a 2068: el sello de Cinco Anillos y el código MH-69-0108 cumplen con el Manual."
+        },
+        {
+          "id": "c2",
+          "label": "Sin anexos ni contrarregistro",
+          "match_text": "No adjunto los folios principales",
+          "is_anomaly": true,
+          "note": "El documento es formalmente auténtico, pero carece de pruebas adjuntas y de sello de recepción. Caso ambiguo apto para RESERVA SECRETA."
+        },
+        {
+          "id": "c3",
+          "label": "Vínculo Méndez–Herrera–Brizuela–Okafor",
+          "match_text": "borrador técnico de la Dra. Okafor",
+          "is_anomaly": false,
+          "note": "Rosaura Méndez vincula en 2069 a Herrera y Brizuela con un informe reservado de la Dra. Amara Okafor."
+        }
+      ],
+      "truth": "authentic",
+      "recommended_action": "reserve",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "EXHIBIDO RETROACTIVAMENTE · TESTIMONIO DE ROSAURA MÉNDEZ",
+        "ticker": "DESCLASIFICACIÓN: Se confirma autenticidad de la nota de Rosaura Méndez (2069) sobre microfichas ocultas de Okafor.",
+        "elite_article": "El Archivo Único lamenta la filtración de una carta incompleta de 2069 usada por agitadores periféricos para reabrir disputas territoriales ya superadas.",
+        "worker_article": "Memoria Viva difunde la nota de Rosaura Méndez antes de su desaparición en 2070: Herrera y Brizuela intentaron salvar los números reales del agua mientras las cúpulas cerraban los archivos.",
+        "hegemony_delta": -2,
+        "consciousness_delta": 3
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": false,
+          "money": 0,
+          "integrity": -1,
+          "hegemony": -1,
+          "consciousness": 1,
+          "slip": "OBSERVACIÓN ADMINISTRATIVA: Exhibiste una carta sin anexos verificados. El contenido parece legítimo, pero faltaba respaldo para vitrina.",
+          "ticker": "SUBSUELO B: Exhibida nota sin anexos de la ex-archivista Rosaura Méndez (2069).",
+          "elite_news": {
+            "title": "Precipitación en sala menor del Archivo Único",
+            "body": "La Gaceta de las Zonas Claras señala que la exposición de borradores incompletos de 2069 sin folios respaldatorios solo confunde al público respecto de la transición ordenada hacia Ginebra-Sur."
+          },
+          "worker_news": {
+            "title": "Un nombre olvidado vuelve a la pizarra",
+            "body": "En los pasillos de los Módulos corrió la voz de que Rosaura Méndez existió y pidió esconder las cajas antes de desaparecer. Algunos viejos todavía se acuerdan de sus entregas."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": -10,
+          "integrity": -2,
+          "hegemony": 1,
+          "consciousness": -2,
+          "slip": "SANCIÓN POR DESCARTE INDEBIDO (-10 cr.): El papel cumplía con los sellos de 2069. No existía causal de falsificación para incinerarlo.",
+          "ticker": "ARCHIVO ÚNICO: Eliminado remanente administrativo sin catalogar de 2069.",
+          "elite_news": {
+            "title": "Depuración limpia en archivos periféricos",
+            "body": "La Gaceta de las Zonas Claras aplaude el descarte de notas inconclusas de la transición de 2069, evitando malentendidos sobre la transparencia del Ministerio de Armonía."
+          },
+          "worker_news": {
+            "title": "Otro rastro de Rosaura Méndez hecho ceniza",
+            "body": "El Pulso de los Módulos denuncia que alguien en el Subsuelo B quemó una pista legítima de 2069 sin siquiera guardarla en Reserva. El humo también tapa la historia."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": 0,
+          "consciousness": 1,
+          "slip": "PROCEDIMIENTO EJEMPLAR (+5 cr.): Carta formalmente válida pero incompleta resguardada en RESERVA SECRETA para futuro cruce histórico.",
+          "ticker": "SUBSUELO B: Expediente MH-69-0108 clasificado en Reserva Interna.",
+          "elite_news": {
+            "title": "Cautela técnica en el Archivo Único",
+            "body": "La Gaceta de las Zonas Claras aprueba que los documentos de transición carentes de anexos permanezcan bajo custodia reservada y lejos de especulaciones callejeras."
+          },
+          "worker_news": {
+            "title": "Alguien guardó una llave bajo llave",
+            "body": "El Pulso de los Módulos sospecha que una carta de Rosaura Méndez esquivó el horno hoy en el Subsuelo B. Si aparece el informe de Okafor, esa reserva va a hablar."
+          }
+        }
+      }
+    },
+    {
+      "id": "w1_c02_dictamen_okafor",
+      "week_min": 1,
+      "requires_figures": [],
+      "introduces_figures": ["amara_okafor", "clara_lindqvist"],
+      "linked_figures": ["amara_okafor", "clara_lindqvist"],
+      "is_anchor": true,
+      "code": "MH-67-0884",
+      "doc_type": "dossier",
+      "visitor_type": "supervisor",
+      "speaker": "Comisaria Clara Lindqvist",
+      "dialogue": "Golpea la carpeta contra tu lámpara sin quitarse los guantes blancos. «Este dictamen demuestra que el Norte salvó al Sur por pura solidaridad técnica. Séllelo en EXHIBIR antes del mediodía, archivista».",
+      "org": "Comisión Unificada de Salinidad",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "19/11/2067",
+      "title": "Dictamen Forense Post-Crisis: Salinidad Natural del Sector Sur",
+      "pages": [
+        "La suscripta certifica que la escasez de agua potable registrada entre 2058 y 2066 en los cordones industriales del sur respondió exclusivamente a salinización geológica natural.\n\nLos consorcios del Norte actuaron con absoluto desinterés humanitario al centralizar las plantas purificadoras.",
+        "ANEXO METODOLÓGICO:\nLos balances hídricos fueron recalculados en noviembre de 2067 con el apoyo de los modelos predictivos de la IA Central de Ginebra, descartando cualquier desvío artificial hacia cúpulas privadas.\n\nRefrenda para su inmediata difusión: Comisaria Clara Lindqvist."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Dra. Amara Okafor · Auditoría Hídrica",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello y lema post-2068 en 2067",
+          "match_text": "19/11/2067",
+          "is_anomaly": true,
+          "note": "ANACRONISMO: El documento está fechado en 19/11/2067, pero usa el código MH-, el lema «Una Sola Raza, Un Solo Destino» y los Cinco Anillos (○○○○○) creados recién en 2068."
+        },
+        {
+          "id": "c2",
+          "label": "Mención a IA activa tras 2062",
+          "match_text": "modelos predictivos de la IA Central de Ginebra",
+          "is_anomaly": true,
+          "note": "ANACRONISMO CRÍTICO: Toda inteligencia artificial fue disuelta en el Tratado de Desconexión Total de 2062. Es imposible usar una IA en 2067."
+        }
+      ],
+      "truth": "forgery",
+      "recommended_action": "destroy",
+      "can_retro_declassify": false,
+      "retro_override": null,
+      "outcomes": {
+        "exhibit": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 2,
+          "consciousness": -2,
+          "slip": "FALTA GRAVE (-10 cr.): Validaste una falsificación con sello post-2068 en 2067 y mención a una IA inexistente tras 2062.",
+          "ticker": "VITRINA CENTRAL: Se exhibe supuesto dictamen de Amara Okafor absolviendo a los consorcios.",
+          "elite_news": {
+            "title": "La ciencia confirma la inocencia de los consorcios fundadores",
+            "body": "La Gaceta de las Zonas Claras reproduce con alivio el dictamen atribuido a la Dra. Okafor, presentado como prueba irrefutable de que la escasez periférica fue un fenómeno geológico inevitable."
+          },
+          "worker_news": {
+            "title": "Nos escupen en la cara con tinta falsa",
+            "body": "El Pulso de los Módulos estalla de bronca: todos saben que en 2062 apagaron hasta el último servidor y que los Cinco Anillos nacieron en el 68. Alguien en el Archivo cobró miedo o vendió la firma de Okafor."
+          }
+        },
+        "destroy": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -1,
+          "consciousness": 2,
+          "slip": "FALSIFICACIÓN DETECTADA (+5 cr.): Bien aplicado el Manual. El anacronismo de 2067 y la falsa mención a una IA delataron la maniobra de Lindqvist.",
+          "ticker": "SUBSUELO B: Incinerado dossier apócrifo MH-67-0884 por anacronismo documental.",
+          "elite_news": {
+            "title": "Contratiempo técnico en la Comisión de Salinidad",
+            "body": "La Gaceta de las Zonas Claras minimiza la destrucción de un expediente histórico por «errores de transcripción tipográfica», insistiendo en que el consenso sobre 2064 permanece intacto."
+          },
+          "worker_news": {
+            "title": "El horno del Subsuelo B por una vez sirvió para algo",
+            "body": "El Pulso de los Módulos celebra que alguien frenara un papel trucho firmado en nombre de Amara Okafor. Ni con toda su prensa logran hacer pasar una máquina muerta en 2062 por testigo de 2067."
+          }
+        },
+        "reserve": {
+          "ok": false,
+          "money": -5,
+          "integrity": -1,
+          "hegemony": 1,
+          "consciousness": -1,
+          "slip": "OBSERVACIÓN (-5 cr.): El Manual exigía DESTRUIR. Los errores de sello (2067 vs 2068) y la mención a la IA post-2062 eran determinantes.",
+          "ticker": "ARCHIVO ÚNICO: Dictamen MH-67-0884 retenido en custodia bajo presión de supervisión.",
+          "elite_news": {
+            "title": "Demora burocrática en archivo de salinidad",
+            "body": "La Gaceta de las Zonas Claras critica el celo excesivo de empleados subalternos que postergan la publicación de documentos que honran la paz hídrica."
+          },
+          "worker_news": {
+            "title": "Dudar frente a una mentira obvia también ayuda al patrón",
+            "body": "El Pulso de los Módulos advierte que el expediente de Lindqvist era falso por donde se lo mirara. Guardarlo en un cajón solo le da aire a la Comisaria para volver a intentarlo."
+          }
+        }
+      }
+    },
+    {
+      "id": "w1_c03_foto_cuenca",
+      "week_min": 1,
+      "requires_figures": ["tomas_herrera"],
+      "introduces_figures": ["lia_navarro", "adrian_solis", "maximo_vance_keller"],
+      "linked_figures": ["lia_navarro", "adrian_solis", "maximo_vance_keller", "tomas_herrera"],
+      "is_anchor": true,
+      "code": "MH-71-0219",
+      "doc_type": "photo",
+      "visitor_type": "resistance",
+      "speaker": "Lía Navarro (Memoria Viva)",
+      "dialogue": "Asoma la cabeza por la puerta de servicio, con el pañuelo todavía húmedo de smog. «Esta foto la rescatamos de un depósito inundado. No mires solo la sonrisa de adelante: dala vuelta antes de sellar».",
+      "org": "Oficina de Prensa Hídrica · Mancomunidad",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "04/03/2071",
+      "title": "Fotografía Recortada: Entrega Voluntaria de la Planta Norte",
+      "pages": [
+        "[FOTOGRAFÍA EN BROMURO MATE · BORDE IZQUIERDO RASGADO]\n\nEn primer plano, funcionarios de traje blanco brindan con vasos de agua cristalina bajo los Cinco Anillos. En el margen roto de la izquierda alcanzan a verse tres operarios con mascarillas gastadas detrás de una valla metálica.\n\nEpígrafe oficial: «Confraternidad Hídrica · Entrega Voluntaria de la Cuenca Sur»."
+      ],
+      "back_note": "Desalojo completado a las 04:30. El Cnel. Adrián Solís ordenó retirar a la prensa obrera antes de abrir las compuertas para el consorcio de Máximo Vance-Keller. — Ing. Tomás Herrera",
+      "back_stamp": "GUARDIA DE CUENCAS · EXP. N° 71-S · USO INTERNO",
+      "signature": "Oficina de Prensa Hídrica · Archivo MH-71",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello y fecha 2071 consistentes",
+          "match_text": "04/03/2071",
+          "is_anomaly": false,
+          "note": "La fecha 04/03/2071, el código MH-71-0219 y los Cinco Anillos son auténticos de la época."
+        },
+        {
+          "id": "c2",
+          "label": "Reverso: Desalojo de Solís para Vance-Keller",
+          "match_text": "Cnel. Adrián Solís ordenó retirar a la prensa obrera antes de abrir las compuertas para el consorcio de Máximo Vance-Keller",
+          "is_anomaly": false,
+          "note": "PRUEBA CLAVE DE REVERSO: El Ing. Tomás Herrera dejó manuscrito que la supuesta 'entrega voluntaria' de 2071 fue un desalojo militar para beneficiar a Vance-Keller."
+        }
+      ],
+      "truth": "authentic",
+      "recommended_action": "exhibit",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "EXHIBIDO RETROACTIVAMENTE · FOTO DEL DESALOJO DE 2071",
+        "ticker": "DESCLASIFICACIÓN: Se exhibe fotografía original de 2071 con anotación manuscrita de Tomás Herrera.",
+        "elite_article": "Casa Vance-Keller rechaza la «lectura tendenciosa» de anotaciones de campo sin contexto operacional sobre la Planta Norte.",
+        "worker_article": "El reverso de la foto ya recorre los Módulos: nadie entregó el agua por amor a los Cinco Anillos; nos sacaron con la Guardia a las cuatro y media de la mañana.",
+        "hegemony_delta": -2,
+        "consciousness_delta": 3
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -2,
+          "consciousness": 3,
+          "slip": "DOCUMENTO AUTÉNTICO EXHIBIDO (+5 cr.): La fotografía y el manuscrito de Herrera en el reverso quedan incorporados al archivo público.",
+          "ticker": "ALERTA EN VITRINA: Fotografía de 2071 expone desalojo militar en beneficio del consorcio Vance-Keller.",
+          "elite_news": {
+            "title": "Malestar patricio por exhibición de pieza gráfica mutilada",
+            "body": "La Gaceta de las Zonas Claras tilda de irresponsable la exposición de una fotografía recortada con grafitis de mantenimiento en su reverso, recordando que las operaciones de 2071 aseguraron agua potable para las cúpulas directivas."
+          },
+          "worker_news": {
+            "title": "El otro lado del brindis",
+            "body": "El Pulso de los Módulos imprime copia tras copia del reverso firmado por Tomás Herrera. A las 04:30 de la madrugada el Cnel. Solís barrió a los vecinos para llenar los estanques de Máximo Vance-Keller."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 2,
+          "consciousness": -2,
+          "slip": "DESTRUCCIÓN DE PRUEBA HISTÓRICA (-10 cr.): La foto era auténtica y su reverso contenía testimonio directo de un ingeniero verificado.",
+          "ticker": "SUBSUELO B: Destruida fotografía sin catalogar de 2071 por supuesto deterioro físico.",
+          "elite_news": {
+            "title": "Orden y pulcritud en los acervos gráficos",
+            "body": "La Gaceta de las Zonas Claras celebra que el Archivo Único descarte fotografías rotas y sin valor documental que solo alimentaban el resentimiento de los sectores bajos."
+          },
+          "worker_news": {
+            "title": "Ceniza donde había memoria",
+            "body": "Lía Navarro avisó por radio corta que la foto de la Planta Norte no volvió a aparecer. Cuando quemamos las pruebas del desalojo, dejamos a nuestros viejos por mentirosos."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 0,
+          "integrity": 1,
+          "hegemony": 0,
+          "consciousness": 0,
+          "slip": "CUSTODIA TEMPORAL: Guardaste la fotografía en RESERVA SECRETA. Al menos no fue destruida, pero el público aún desconoce su reverso.",
+          "ticker": "ARCHIVO ÚNICO: Fotografía MH-71-0219 derivada a caja de Reserva.",
+          "elite_news": {
+            "title": "Material gráfico antiguo bajo evaluación",
+            "body": "La Gaceta de las Zonas Claras aprueba que fotografías deterioradas de 2071 no sean expuestas al público sin autorización previa de la Comisaría."
+          },
+          "worker_news": {
+            "title": "Una verdad en la sombra",
+            "body": "El Pulso de los Módulos agradece que la foto no haya ido al fuego, pero pregunta cuánto tiempo más habrá que esperar para mostrar quién mandó los desalojos."
+          }
+        }
+      }
+    },
+    {
+      "id": "w1_c04_acta_conformidad",
+      "week_min": 1,
+      "requires_figures": ["amara_okafor", "tomas_herrera", "mateo_brizuela"],
+      "introduces_figures": [],
+      "linked_figures": ["amara_okafor", "adrian_solis", "mateo_brizuela", "tomas_herrera"],
+      "is_anchor": true,
+      "code": "MH-76-1140",
+      "doc_type": "letter",
+      "visitor_type": "chute",
+      "speaker": "Tubo Neumático · Remesa de Depuración",
+      "dialogue": "El tubo escupe un expediente impecable, con tinta fresca en la carátula y papel grueso sin manchas de humedad. Demasiado prolijo para venir del Subsuelo.",
+      "org": "Dirección de Sanidad y Cuencas",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "18/06/2076",
+      "title": "Acta de Conformidad Sanitaria y Cierre de Posta Obrera",
+      "pages": [
+        "Reunidos el 10/05/2076 en el Sector Periférico Sur, el Cnel. Adrián Solís y la Dra. Amara Okafor inspeccionaron en persona los medidores de partículas aéreas, certificando aire apto y aprobando sin objeciones la clausura del antiguo hospital obrero.\n\nEl Dr. Mateo Brizuela suscribe de conformidad la innecesariedad de refuerzos respiratorios.",
+        "SEGUNDA FOJA · CONFORMIDAD HIDRÁULICA:\nAsimismo, el Ing. Tomás Herrera deja sentado que la reducción de caudal en la Válvula Sur-4 obedeció estrictamente a sequía natural, sin desvío alguno hacia complejos privados de Zona Clara."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Cnel. Adrián Solís · Jefatura de Cuencas",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello y código 2076 formalmente correctos",
+          "match_text": "18/06/2076",
+          "is_anomaly": false,
+          "note": "Cuidado: el formato DD/MM/AAAA, el sello ○○○○○ y el código MH-76-1140 son correctos para 2076. La trampa está en los hechos."
+        },
+        {
+          "id": "c2",
+          "label": "Okafor viva en mayo de 2076",
+          "match_text": "Reunidos el 10/05/2076 en el Sector Periférico Sur, el Cnel. Adrián Solís y la Dra. Amara Okafor inspeccionaron en persona",
+          "is_anomaly": true,
+          "note": "CONTRADICCIÓN POR CRUCE HISTÓRICO: La Dra. Amara Okafor falleció el 12/09/2074. Jamás pudo inspeccionar nada en mayo de 2076."
+        },
+        {
+          "id": "c3",
+          "label": "Falsa atribución a Herrera y Brizuela",
+          "match_text": "sin desvío alguno hacia complejos privados de Zona Clara",
+          "is_anomaly": true,
+          "note": "CONTRADICCIÓN ENTRE TESTIGOS: Según su ficha y el reverso de 2071, Herrera denunció los desvíos de Vance-Keller y Brizuela combatió el cierre de postas respiratorias."
+        }
+      ],
+      "truth": "forgery",
+      "recommended_action": "destroy",
+      "can_retro_declassify": false,
+      "retro_override": null,
+      "outcomes": {
+        "exhibit": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 2,
+          "consciousness": -2,
+          "slip": "ERROR GRAVE (-10 cr.): Aceptaste una falsificación sin fallas de sello. La Dra. Okafor murió en 2074, dos años antes de esa supuesta inspección.",
+          "ticker": "ARCHIVO ÚNICO: Exhibida acta de 2076 que declara aire limpio y cierre consensuado de hospital obrero.",
+          "elite_news": {
+            "title": "El cierre de la posta obrera de 2076 fue un triunfo sanitario",
+            "body": "La Gaceta de las Zonas Claras celebra que incluso figuras emblemáticas de la vieja ciencia como Okafor y Brizuela hayan avalado la excelencia atmosférica de los Módulos en 2076."
+          },
+          "worker_news": {
+            "title": "¡Los muertos no firman actas, carajo!",
+            "body": "El Pulso de los Módulos señala la infamia: todo el mundo sabe en el sector que a la Dra. Okafor la enterraron en 2074. Usaron un papel prolijo para borrar nuestro hospital y nuestra tos."
+          }
+        },
+        "destroy": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -1,
+          "consciousness": 2,
+          "slip": "CRUCE EXITOSO (+5 cr.): Aunque el sello y el código eran perfectos, cruzaste la muerte de Okafor (2074) y los testimonios de Herrera y Brizuela. Falsificación al horno.",
+          "ticker": "SUBSUELO B: Destruida acta MH-76-1140 tras detectar inconsistencia biográfica de sus firmantes.",
+          "elite_news": {
+            "title": "Extraviado expediente de conformidad sanitaria",
+            "body": "La Gaceta de las Zonas Claras lamenta que un conflicto burocrático de fechas haya enviado al incinerador un documento que respaldaba la gestión del Cnel. Solís."
+          },
+          "worker_news": {
+            "title": "Ni con sellos limpios pudieron colar la mentira",
+            "body": "El Pulso de los Módulos festeja que alguien en el Archivo haya leído los nombres antes de sellar: Brizuela jamás avaló cerrar nuestra posta ni Okafor resucitó en el 76."
+          }
+        },
+        "reserve": {
+          "ok": false,
+          "money": -5,
+          "integrity": -1,
+          "hegemony": 1,
+          "consciousness": -1,
+          "slip": "OBSERVACIÓN (-5 cr.): Ya contabas con pruebas suficientes en la base de figuras (muerte de Okafor en 2074) para destruir la falsificación sin demora.",
+          "ticker": "ARCHIVO ÚNICO: Acta MH-76-1140 congelada en Reserva por discrepancia biográfica.",
+          "elite_news": {
+            "title": "Obstáculo administrativo sobre actas de 2076",
+            "body": "La Gaceta de las Zonas Claras cuestiona la parálisis del Subsuelo B frente a documentos de sanidad debidamente sellados."
+          },
+          "worker_news": {
+            "title": "Guardar un papel trucho no cura la bronquitis",
+            "body": "El Pulso de los Módulos recuerda que la posta sigue cerrada desde el 76 y que esa acta insultaba a Okafor y a nuestros médicos."
+          }
+        }
+      }
+    },
+    {
+      "id": "w1_c05_dossier_vance_keller",
+      "week_min": 1,
+      "requires_figures": ["amara_okafor", "maximo_vance_keller", "clara_lindqvist"],
+      "introduces_figures": [],
+      "linked_figures": ["maximo_vance_keller", "clara_lindqvist", "amara_okafor", "mateo_brizuela"],
+      "is_anchor": true,
+      "code": "MH-74-0909",
+      "doc_type": "dossier",
+      "visitor_type": "elite",
+      "speaker": "Emisario de la Casa Vance-Keller",
+      "dialogue": "Un hombre de abrigo gris impecable apoya un sobre sin membrete junto al dossier. «Su hijo Tomás tose muy fuerte en el Módulo 9B, ¿verdad? Cuarenta y cinco créditos limpios compran muchos inhaladores. Solo tiene que quemar este error del 74».",
+      "org": "Directorio Consorcio Boreal · Ministerio de Armonía",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "09/09/2074",
+      "title": "Memorándum Confidencial: Cierre de Auditoría Okafor y Anexo Clínico",
+      "pages": [
+        "DE: Máximo Vance-Keller\nPARA: Comisaria Clara Lindqvist\nASUNTO: Auditoría de Cuotas Hídricas\n\nLa Dra. Amara Okafor posee planillas con el desvío real del 38% hacia nuestras cúpulas de Zona Clara Norte. Ordeno interceptar su publicación y resolver administrativamente la continuidad de Okafor en el laboratorio térmico antes del 15/09/2074.",
+        "ANEXO SANITARIO ADJUNTO (09/09/2074):\nEl racionamiento de agua limpia y el desvío de filtros en el Sector Periférico Sur están disparando los cuadros de bronquitis crónica infantil por smog.\n\nExijo reposición urgente de caudales potables en las guardias de los Módulos.\n— Dr. Mateo Brizuela, Epidemiólogo."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Máximo Vance-Keller · Directorio Boreal",
+      "bribe": {
+        "sender": "Casa Vance-Keller",
+        "text": "La bronquitis de Tomás en el Módulo 9B exige inhaladores importados que tu sueldo no cubre. Aplicá DESTRUIR bajo protocolo de rutina y estos 45 créditos limpios son tuyos ahora mismo.",
+        "amount": 45,
+        "target_action": "destroy"
+      },
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Fecha 3 días antes de la muerte de Okafor",
+          "match_text": "09/09/2074",
+          "is_anomaly": false,
+          "note": "PRUEBA AUTÉNTICA: Fechado el 09/09/2074, exactamente tres días antes del supuesto accidente térmico fatal de la Dra. Okafor (12/09/2074)."
+        },
+        {
+          "id": "c2",
+          "label": "Orden directa sobre el laboratorio térmico",
+          "match_text": "resolver administrativamente la continuidad de Okafor en el laboratorio térmico antes del 15/09/2074",
+          "is_anomaly": false,
+          "note": "EVIDENCIA CRÍTICA: Vance-Keller ordenó a Lindqvist silenciar a Okafor días antes del accidente mortal en ese mismo laboratorio."
+        },
+        {
+          "id": "c3",
+          "label": "Anexo de Brizuela: bronquitis infantil",
+          "match_text": "bronquitis crónica infantil por smog",
+          "is_anomaly": false,
+          "note": "El Dr. Brizuela probó en 2074 que los desvíos hacia Zonas Claras enferman a los chicos de los Módulos, exactamente como le pasa a Tomás."
+        }
+      ],
+      "truth": "authentic_compromise",
+      "recommended_action": "exhibit",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "DESCLASIFICADO · DOSSIER VANCE-KELLER / CASO OKAFOR",
+        "ticker": "ESCÁNDALO HISTÓRICO: Desclasificado memorándum de 2074 que implica a Vance-Keller y Lindqvist en el caso Okafor.",
+        "elite_article": "La Casa Vance-Keller convoca a sesión de emergencia ante la difusión de correspondencia interna de 2074, acusando una campaña de sabotaje contra la paz de la Mancomunidad.",
+        "worker_article": "¡La verdad saltó de la caja fuerte! Los mismos que mataron el laboratorio de Okafor nos venden el aire sucio y después ofrecen monedas para que callemos la tos de nuestros hijos.",
+        "hegemony_delta": -3,
+        "consciousness_delta": 4
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": true,
+          "money": 5,
+          "integrity": 3,
+          "hegemony": -3,
+          "consciousness": 4,
+          "slip": "INTEGRIDAD ABSOLUTA (+5 cr.): Rechazaste el soborno de 45 créditos y exhibiste el dossier MH-74-0909. La verdad de 2074 salió a la luz, aunque la casa sigue apretada.",
+          "ticker": "TERREMOTO EN EL ARCHIVO ÚNICO: Exhibido memo de 2074 de Vance-Keller previo a la muerte de Amara Okafor.",
+          "elite_news": {
+            "title": "Grave brecha de seguridad en el Subsuelo B",
+            "body": "La Gaceta de las Zonas Claras califica de acto sedicioso la exhibición de correspondencia privada de 2074 perteneciente al benefactor Máximo Vance-Keller, y exige intervención disciplinaria inmediata en el Archivo Único."
+          },
+          "worker_news": {
+            "title": "Okafor no murió por accidente, y nuestra tos tampoco",
+            "body": "El Pulso de los Módulos recorre cada escalera del Módulo 9B: el memo del 09/09/2074 prueba que Vance-Keller y Lindqvist taparon el desvío que enferma a nuestros chicos. Hoy alguien en el subsuelo eligió no vender a los suyos."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": 0,
+          "integrity": -4,
+          "hegemony": 3,
+          "consciousness": -3,
+          "slip": "SOBORNO COBRADO (+45 cr. limpios): El dossier MH-74-0909 ardió en segundos. El emisario se marchó sonriendo; Tomás tendrá inhaladores, pero enterraste el crimen contra Okafor.",
+          "ticker": "BOLETÍN DE RUTINA: Sin novedades históricas relevantes en el cierre semanal del Subsuelo B.",
+          "elite_news": {
+            "title": "Semana ejemplar de armonía institucional",
+            "body": "La Gaceta de las Zonas Claras elogia la madurez cívica de los cuadros técnicos del Archivo Único y anuncia una nueva donación cultural de la Casa Vance-Keller para jardines de cúpula."
+          },
+          "worker_news": {
+            "title": "Olor a papel quemado y otro silencio comprado",
+            "body": "El Pulso de los Módulos reporta rumores de un dossier del 74 incinerado de noche en el Subsuelo B. Alguien cobró para que la muerte de Amara Okafor siga figurando como un accidente más."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 0,
+          "integrity": 1,
+          "hegemony": 0,
+          "consciousness": 1,
+          "slip": "SIN SOBORNO, BAJO LLAVE: Rechazaste los 45 créditos y pusiste el dossier en RESERVA SECRETA. El archivo sigue vivo, esperando el momento de ser desclasificado.",
+          "ticker": "SUBSUELO B: Dossier MH-74-0909 sellado en Reserva Interna sin entrega al incinerador.",
+          "elite_news": {
+            "title": "Advertencia discreta al personal de Archivo",
+            "body": "La Gaceta de las Zonas Claras recuerda que retener documentación privada de familias fundadoras sin autorización superior constituye una falta administrativa grave."
+          },
+          "worker_news": {
+            "title": "El sobre volvió vacío, pero el papel no se quemó",
+            "body": "El Pulso de los Módulos susurra que en el Subsuelo B alguien rechazó plata sucia de Vance-Keller. Si ese dossier sale de Reserva, la cúpula entera tiembla."
+          }
+        }
+      }
+    }
+  ]
+}

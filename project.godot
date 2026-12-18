@@ -1,0 +1,32 @@
+; Engine configuration file.
+; Proyecto Archivo (v0.1.0-alpha) — Godot 4.x (MIT)
+
+config_version=5
+
+[application]
+
+config/name="Proyecto Archivo (v0.1.0-alpha)"
+config/description="Juego narrativo 2D de escritorio sobre memoria histórica, hegemonía cultural y supervivencia."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/autoload/GameState.gd"
+CaseDeck="*res://scripts/autoload/CaseDeck.gd"
+AudioFoley="*res://scripts/autoload/AudioFoley.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.055, 0.058, 0.055, 1)
