@@ -1,5 +1,5 @@
 extends Control
-## Root scene controller for Proyecto Archivo (v0.1.0-alpha, MIT).
+## Root scene controller for Subsuelo B (v0.1.0-alpha, MIT).
 ## Orchestrates TitleScreen -> OpeningGazetteScreen -> DeskScene -> SemanarioScreen -> LedgerScreen -> EpilogueScreen.
 
 const DESK_SCENE_RES: PackedScene = preload("res://scenes/desk/DeskScene.tscn")
@@ -117,7 +117,7 @@ func _build_title_screen() -> void:
 	vb.add_child(top_tag)
 
 	var title_lbl: Label = Label.new()
-	title_lbl.text = "PROYECTO ARCHIVO"
+	title_lbl.text = "SUBSUELO B"
 	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ThemeUI.style_label(title_lbl, 38, ThemeUI.ACCENT_CREAM)
 	vb.add_child(title_lbl)

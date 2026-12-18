@@ -1,0 +1,315 @@
+{
+  "name": "Endesga 32 — Proyecto Archivo",
+  "source_palette": "ENDESGA 32 (Canonical Lospec)",
+  "license": "MIT",
+  "project": "Proyecto Archivo (Mancomunidad Humana 2094 — Subsuelo B)",
+  "engine": "Godot Engine 4.8 (GL Compatibility, 2D Pixel-Perfect)",
+  "spec": {
+    "logical_resolution": [480, 270],
+    "integer_scale_1080p": 4,
+    "aspect_ratio": "16:9",
+    "base_tile_px": 32,
+    "alpha_mode": "binary_only_0_or_255",
+    "light_direction": "top_left",
+    "forbidden_colors": ["#000000"]
+  },
+  "colors": [
+    {
+      "index": 0,
+      "id": "abyssal_ink",
+      "name": "Tinta Abisal",
+      "hex": "#181425",
+      "rgb": [24, 20, 37],
+      "ramp": "shadows",
+      "role": "Contorno oscuro principal (sel-out frío) y sombras profundas; reemplaza al #000000 prohibido"
+    },
+    {
+      "index": 1,
+      "id": "midnight_slate",
+      "name": "Pizarra Nocturna",
+      "hex": "#262b44",
+      "rgb": [38, 43, 68],
+      "ramp": "shadows",
+      "role": "Fondo de paneles burocráticos, sombra interior de marcos metálicos"
+    },
+    {
+      "index": 2,
+      "id": "plum_umber",
+      "name": "Sombra Ciruela",
+      "hex": "#3e2731",
+      "rgb": [62, 39, 49],
+      "ramp": "shadows",
+      "role": "Contorno cálido (sel-out) para madera, cuero, pieles, papel y sellos"
+    },
+    {
+      "index": 3,
+      "id": "mahogany_shadow",
+      "name": "Caoba Oscura",
+      "hex": "#733e39",
+      "rgb": [115, 62, 57],
+      "ramp": "sepia_wood",
+      "role": "Madera de escritorio en sombra, tapas de libreta de cuero, lomo de carpetas"
+    },
+    {
+      "index": 4,
+      "id": "walnut_mid",
+      "name": "Nogal Medio",
+      "hex": "#b86f50",
+      "rgb": [184, 111, 80],
+      "ramp": "sepia_wood",
+      "role": "Mango de sellos de goma, madera de mesa iluminada, tono medio de piel"
+    },
+    {
+      "index": 5,
+      "id": "cardboard_taupe",
+      "name": "Cartón de Archivo",
+      "hex": "#c28569",
+      "rgb": [194, 133, 105],
+      "ramp": "sepia_wood",
+      "role": "Carpetas manila viejas, cuero desgastado, transición cálida en retratos"
+    },
+    {
+      "index": 6,
+      "id": "ochre_sand",
+      "name": "Arena Ocre",
+      "hex": "#e4a672",
+      "rgb": [228, 166, 114],
+      "ramp": "sepia_wood",
+      "role": "Bordes amarillentos de documentos, piel iluminada cálida, reflejo en madera"
+    },
+    {
+      "index": 7,
+      "id": "aged_parchment_mid",
+      "name": "Sepia Medio",
+      "hex": "#e8b796",
+      "rgb": [232, 183, 150],
+      "ramp": "sepia_wood",
+      "role": "Fotografías sepia, piel clara bajo lámpara, papel viejo manchado"
+    },
+    {
+      "index": 8,
+      "id": "archival_paper",
+      "name": "Papel Reciclado",
+      "hex": "#ead4aa",
+      "rgb": [234, 212, 170],
+      "ramp": "sepia_wood",
+      "role": "Base de documentos oficiales, hojas de libreta, texto cálido legible"
+    },
+    {
+      "index": 9,
+      "id": "rust_sienna",
+      "name": "Óxido Húmedo",
+      "hex": "#be4a2f",
+      "rgb": [190, 74, 47],
+      "ramp": "sepia_wood",
+      "role": "Ladrillo de subsuelo, corrosión en chapa y tuberías, sombra de lacre"
+    },
+    {
+      "index": 10,
+      "id": "terracotta_light",
+      "name": "Terracota Lámpara",
+      "hex": "#d77643",
+      "rgb": [215, 118, 67],
+      "ramp": "sepia_wood",
+      "role": "Ladrillo iluminado, cuero claro, desgaste oxidado bajo foco cálido"
+    },
+    {
+      "index": 11,
+      "id": "cabinet_indigo",
+      "name": "Acero Sombra",
+      "hex": "#3a4466",
+      "rgb": [58, 68, 102],
+      "ramp": "metals_slate",
+      "role": "Archivadores metálicos en penumbra, cuerpo base de botones y marcos"
+    },
+    {
+      "index": 12,
+      "id": "gunmetal_mid",
+      "name": "Chapa Pizarra",
+      "hex": "#5a6988",
+      "rgb": [90, 105, 136],
+      "ramp": "metals_slate",
+      "role": "Superficie metálica media, hormigón de los Módulos Periféricos, biseles"
+    },
+    {
+      "index": 13,
+      "id": "steel_light",
+      "name": "Acero Claro",
+      "hex": "#8b9bb4",
+      "rgb": [139, 155, 180],
+      "ramp": "metals_slate",
+      "role": "Bisel superior-izquierdo de marcos metálicos, remaches, texto secundario"
+    },
+    {
+      "index": 14,
+      "id": "cold_silver",
+      "name": "Plata Fría",
+      "hex": "#c0cbdc",
+      "rgb": [192, 203, 220],
+      "ramp": "metals_slate",
+      "role": "Brillo metálico, papel satinado de Zonas Claras, reflejo en acero"
+    },
+    {
+      "index": 15,
+      "id": "specular_white",
+      "name": "Blanco Especular",
+      "hex": "#ffffff",
+      "rgb": [255, 255, 255],
+      "ramp": "metals_slate",
+      "role": "Puntos especulares mínimos (1-2 px), brillo de vidrio y texto crítico"
+    },
+    {
+      "index": 16,
+      "id": "subsuelo_teal",
+      "name": "Petróleo Subsuelo",
+      "hex": "#193c3e",
+      "rgb": [25, 60, 62],
+      "ramp": "archival_greens",
+      "role": "Humedad de pared, sombra fría de tinta verde, fondo de medidores"
+    },
+    {
+      "index": 17,
+      "id": "pine_shadow",
+      "name": "Verde Archivo Oscuro",
+      "hex": "#265c42",
+      "rgb": [38, 92, 66],
+      "ramp": "archival_greens",
+      "role": "Sombra del sello EXHIBIR, pantalla de lámpara verde burocrática"
+    },
+    {
+      "index": 18,
+      "id": "exhibit_green",
+      "name": "Tinta Exhibir",
+      "hex": "#3e8948",
+      "rgb": [62, 137, 72],
+      "ramp": "archival_greens",
+      "role": "Color principal del sello EXHIBIR, barras de estabilidad/salud"
+    },
+    {
+      "index": 19,
+      "id": "verdant_highlight",
+      "name": "Verde Resalte",
+      "hex": "#63c74d",
+      "rgb": [99, 199, 77],
+      "ramp": "archival_greens",
+      "role": "Brillo superior en sello EXHIBIR, indicador activo y relleno luminoso"
+    },
+    {
+      "index": 20,
+      "id": "wax_crimson",
+      "name": "Lacre Carmesí",
+      "hex": "#a22633",
+      "rgb": [162, 38, 51],
+      "ramp": "crimson_accents",
+      "role": "Sombra de sello DESTRUIR, lacre oficial de sobornos, tinta roja seca"
+    },
+    {
+      "index": 21,
+      "id": "destroy_vermilion",
+      "name": "Bermellón Destruir",
+      "hex": "#e43b44",
+      "rgb": [228, 59, 68],
+      "ramp": "crimson_accents",
+      "role": "Color principal del sello DESTRUIR, advertencias de riesgo familiar"
+    },
+    {
+      "index": 22,
+      "id": "alert_magenta",
+      "name": "Alerta Censura",
+      "hex": "#ff0044",
+      "rgb": [255, 0, 68],
+      "ramp": "crimson_accents",
+      "role": "Uso muy dosificado: sello urgente, alarma de auditoría o error grave"
+    },
+    {
+      "index": 23,
+      "id": "bruised_violet",
+      "name": "Violeta Penumbra",
+      "hex": "#68386c",
+      "rgb": [104, 56, 108],
+      "ramp": "crimson_accents",
+      "role": "Sombras frías en telas, ojeras en retratos, tintes de archivo clandestino"
+    },
+    {
+      "index": 24,
+      "id": "propaganda_rose",
+      "name": "Rosa Propaganda",
+      "hex": "#b55088",
+      "rgb": [181, 80, 136],
+      "ramp": "crimson_accents",
+      "role": "Acento para el prólogo 'Color de Rosas' y cintas de sobres de élite"
+    },
+    {
+      "index": 25,
+      "id": "coral_flush",
+      "name": "Coral Cálido",
+      "hex": "#f6757a",
+      "rgb": [246, 117, 122],
+      "ramp": "crimson_accents",
+      "role": "Brillo cálido en lacre rojo, rubor sutil en retratos, resalte de alerta"
+    },
+    {
+      "index": 26,
+      "id": "lamp_ember",
+      "name": "Ámbar Brasa",
+      "hex": "#f77622",
+      "rgb": [247, 118, 34],
+      "ramp": "amber_lamp",
+      "role": "Advertencia intermedia, reflejo cálido intenso, indicador de deuda"
+    },
+    {
+      "index": 27,
+      "id": "tungsten_amber",
+      "name": "Ámbar Tungsteno",
+      "hex": "#feae34",
+      "rgb": [254, 174, 52],
+      "ramp": "amber_lamp",
+      "role": "Latón de escritorio, borde hover de botones, créditos limpios, marca de página"
+    },
+    {
+      "index": 28,
+      "id": "lamp_highlight",
+      "name": "Foco Cenital",
+      "hex": "#fee761",
+      "rgb": [254, 231, 97],
+      "ramp": "amber_lamp",
+      "role": "Filamento de lámpara, resalte especular en latón y estados de foco"
+    },
+    {
+      "index": 29,
+      "id": "reserve_navy",
+      "name": "Azul Reserva",
+      "hex": "#124e89",
+      "rgb": [18, 78, 137],
+      "ramp": "blue_accents",
+      "role": "Color principal del sello RESERVA SECRETA, uniformes de comisarios"
+    },
+    {
+      "index": 30,
+      "id": "clear_zone_blue",
+      "name": "Cerúleo Zona Clara",
+      "hex": "#0099db",
+      "rgb": [0, 153, 219],
+      "ramp": "blue_accents",
+      "role": "Brillo del sello RESERVA SECRETA, propaganda de Zonas Claras, agua pura"
+    },
+    {
+      "index": 31,
+      "id": "glass_cyan",
+      "name": "Cian Vidrio",
+      "hex": "#2ce8f5",
+      "rgb": [44, 232, 245],
+      "ramp": "blue_accents",
+      "role": "Reflejos puntuales en gafas, tubos neumáticos y cúpulas de Zonas Claras"
+    }
+  ],
+  "ramps": {
+    "shadows": ["#181425", "#262b44", "#3e2731"],
+    "sepia_wood": ["#733e39", "#b86f50", "#c28569", "#e4a672", "#e8b796", "#ead4aa", "#be4a2f", "#d77643"],
+    "metals_slate": ["#3a4466", "#5a6988", "#8b9bb4", "#c0cbdc", "#ffffff"],
+    "archival_greens": ["#193c3e", "#265c42", "#3e8948", "#63c74d"],
+    "crimson_accents": ["#a22633", "#e43b44", "#ff0044", "#68386c", "#b55088", "#f6757a"],
+    "amber_lamp": ["#f77622", "#feae34", "#fee761"],
+    "blue_accents": ["#124e89", "#0099db", "#2ce8f5"]
+  }
+}
