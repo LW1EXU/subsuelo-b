@@ -1,0 +1,213 @@
+{
+  "fps": 10,
+  "frame_size": [
+    480,
+    270
+  ],
+  "columns": 6,
+  "rows": 10,
+  "seconds": 120,
+  "audio": "prologue.wav",
+  "shots": [
+    {
+      "start": 0,
+      "file": "shot_01.png",
+      "dateline": "MÓDULO 9B  /  2094",
+      "lines": [
+        "Mi madre, Marta, todavía recuerda el sabor",
+        "del agua del río. Yo crecí con el gusto",
+        "a cloro del agua que llega al barrio."
+      ]
+    },
+    {
+      "start": 6,
+      "file": "shot_02.png",
+      "dateline": "2042  /  CRISIS HÍDRICA",
+      "lines": [
+        "Las reservas de agua dulce empezaron",
+        "a agotarse en todo el mundo. En pocos años,",
+        "varias ciudades se quedaron sin agua potable."
+      ]
+    },
+    {
+      "start": 12,
+      "file": "shot_03.png",
+      "dateline": "2051  /  GUERRAS DE LAS CUENCAS",
+      "lines": [
+        "Los ejércitos luchaban por controlar los ríos.",
+        "En los barrios, cada familia hacía fila para",
+        "recibir su ración de agua."
+      ]
+    },
+    {
+      "start": 18,
+      "file": "shot_04.png",
+      "dateline": "2059  /  MORATORIA DEL SILICIO",
+      "lines": [
+        "Los centros de inteligencia artificial usaban",
+        "el agua de ciudades enteras para enfriarse.",
+        "Amara Okafor impulsó un freno a las obras."
+      ]
+    },
+    {
+      "start": 24,
+      "file": "shot_05.png",
+      "dateline": "21/10/2062  /  TRATADO DE DESCONEXIÓN TOTAL",
+      "lines": [
+        "En 2062, los gobiernos acordaron apagar",
+        "para siempre toda inteligencia artificial.",
+        "Volvimos al papel, la tinta y la firma a mano."
+      ]
+    },
+    {
+      "start": 30,
+      "file": "shot_06.png",
+      "dateline": "2064  /  FIN OFICIAL DE LA CRISIS",
+      "lines": [
+        "Cuando se declaró el fin de la crisis,",
+        "los consorcios del Norte ya controlaban las",
+        "reservas de agua y las plantas de filtrado."
+      ]
+    },
+    {
+      "start": 36,
+      "file": "shot_07.png",
+      "dateline": "01/01/2068  /  PACTO DE GINEBRA-SUR",
+      "lines": [
+        "El pacto abolió las fronteras y fundó la",
+        "Mancomunidad Humana. Los cinco anillos",
+        "representaban las cinco cuencas del mundo."
+      ]
+    },
+    {
+      "start": 42,
+      "file": "shot_08.png",
+      "dateline": "MANCOMUNIDAD HUMANA  /  DISTRIBUCIÓN DE AGUA",
+      "lines": [
+        "En las Zonas Claras había agua potable hasta",
+        "para regar los jardines. En los Módulos",
+        "Periféricos el agua reciclada se racionaba."
+      ]
+    },
+    {
+      "start": 48,
+      "file": "shot_09.png",
+      "dateline": "2079  /  MINISTERIO DE ARMONÍA",
+      "lines": [
+        "El Ministerio cerró los museos y los archivos",
+        "municipales. Sus colecciones pasaron a manos",
+        "de una sola institución, el Archivo Único."
+      ]
+    },
+    {
+      "start": 54,
+      "file": "shot_10.png",
+      "dateline": "14/11/2086  /  REBELIÓN DE LOS FILTROS",
+      "lines": [
+        "Héctor Castro abrió la válvula B2 para llevar",
+        "agua a las clínicas. La prensa oficial lo",
+        "acusó de sabotaje. Murió bajo custodia."
+      ]
+    },
+    {
+      "start": 60,
+      "file": "shot_11.png",
+      "dateline": "2094  /  MÓDULO 9B",
+      "lines": [
+        "Mi hijo Tomás tiene nueve años. El humo de las",
+        "fábricas le provocó bronquitis crónica. Cada",
+        "inhalador cuesta diez créditos."
+      ]
+    },
+    {
+      "start": 66,
+      "file": "shot_12.png",
+      "dateline": "MÓDULO 9B  /  CUENTAS DE LA SEMANA",
+      "lines": [
+        "Me lastimé la espalda reparando caños y me",
+        "despidieron. Con lo que gana Elena cosiendo",
+        "uniformes apenas llegamos a fin de mes."
+      ]
+    },
+    {
+      "start": 72,
+      "file": "shot_13.png",
+      "dateline": "ARCHIVO ÚNICO  /  OFICINA DE PERSONAL",
+      "lines": [
+        "Faltaban cinco minutos para el cierre cuando",
+        "Rinaldi, mi compañero del turno de noche,",
+        "me alcanzó la solicitud de empleo."
+      ]
+    },
+    {
+      "start": 78,
+      "file": "shot_14.png",
+      "dateline": "ARCHIVO ÚNICO  /  CONTRATACIÓN",
+      "lines": [
+        "Me dieron el puesto. Elena hizo la cuenta.",
+        "Los cuarenta créditos semanales alcanzan",
+        "para el alquiler, la comida y la calefacción."
+      ]
+    },
+    {
+      "start": 84,
+      "file": "shot_15.png",
+      "dateline": "PRIMER TURNO  /  SUBSUELO B",
+      "lines": [
+        "Rinaldi me prestó su guardapolvo gris.",
+        "Bajé por la escalera hasta la sala donde",
+        "se decide qué va a conservar el Archivo."
+      ]
+    },
+    {
+      "start": 90,
+      "file": "shot_16.png",
+      "dateline": "SALA DE DESCARTE  /  MESA DE CLASIFICACIÓN",
+      "lines": [
+        "Las cajas traen cartas, fotos y expedientes.",
+        "Mi trabajo es comparar las fechas, las firmas",
+        "y los sellos con el manual del Archivo."
+      ]
+    },
+    {
+      "start": 96,
+      "file": "shot_17.png",
+      "dateline": "MANUAL DE VERIFICACIÓN  /  DICTAMEN",
+      "lines": [
+        "Si el documento es auténtico, tengo que",
+        "sellarlo para exhibición. Si es falso,",
+        "debo enviarlo al horno."
+      ]
+    },
+    {
+      "start": 102,
+      "file": "shot_18.png",
+      "dateline": "MANUAL DE VERIFICACIÓN  /  RESERVA SECRETA",
+      "lines": [
+        "Si faltan pruebas, puedo guardar el original",
+        "en la Reserva Secreta y volver a examinarlo",
+        "cuando aparezca otro documento."
+      ]
+    },
+    {
+      "start": 108,
+      "file": "shot_19.png",
+      "dateline": "SUBSUELO B  /  CORRESPONDENCIA PRIVADA",
+      "lines": [
+        "Hay quienes pagan por hacer desaparecer",
+        "documentos auténticos. Del sueldo de esta",
+        "semana no sobra nada para el inhalador."
+      ]
+    },
+    {
+      "start": 114,
+      "file": "shot_20.png",
+      "dateline": "ARCHIVO ÚNICO  /  MH-69-0108",
+      "lines": [
+        "La primera carta está fechada el 22 de mayo",
+        "de 2069. Rosaura Méndez pide que protejamos",
+        "las cajas 14 a 19 de la Cuenca Austral."
+      ]
+    }
+  ]
+}

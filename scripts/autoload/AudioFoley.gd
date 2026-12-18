@@ -7,6 +7,7 @@ const BUFFER_LENGTH: float = 0.28
 const POOL_SIZE: int = 4
 
 var _players: Array[AudioStreamPlayer] = []
+var _player_stop_timers: Array[float] = []
 var _next_player_idx: int = 0
 var _muted: bool = false
 var _master_gain: float = 0.75
@@ -25,6 +26,17 @@ func _ready() -> void:
 		player.volume_db = -3.0
 		add_child(player)
 		_players.append(player)
+		_player_stop_timers.append(0.0)
+
+
+func _process(delta: float) -> void:
+	for i in range(_player_stop_timers.size()):
+		if _player_stop_timers[i] > 0.0:
+			_player_stop_timers[i] -= delta
+			if _player_stop_timers[i] <= 0.0:
+				_player_stop_timers[i] = 0.0
+				if i < _players.size() and is_instance_valid(_players[i]) and _players[i].playing:
+					_players[i].stop()
 
 
 func _exit_tree() -> void:
@@ -34,6 +46,7 @@ func _exit_tree() -> void:
 				p.stop()
 			p.stream = null
 	_players.clear()
+	_player_stop_timers.clear()
 
 
 func toggle_mute() -> bool:
@@ -59,11 +72,11 @@ func set_muted(mute_state: bool) -> void:
 
 func play_paper() -> void:
 	# Soft archival paper slide across wood desk (~0.14s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.14
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.14
 	var frames: int = _calc_frames(duration, playback)
 	var lp_fast: float = 0.0
 	var lp_slow: float = 0.0
@@ -89,11 +102,11 @@ func play_paper() -> void:
 
 func play_flip() -> void:
 	# Crisp sheet flip / page turn snap (~0.10s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.10
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.10
 	var frames: int = _calc_frames(duration, playback)
 	var lp_fast: float = 0.0
 	var lp_slow: float = 0.0
@@ -117,12 +130,12 @@ func play_flip() -> void:
 
 func play_stamp(action: String = "exhibit") -> void:
 	# Heavy rubber/wood archival stamp thud with action-distinct tonal signature (~0.18s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.18
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
 	var norm: String = action.strip_edges().to_lower()
-	var duration: float = 0.18
 	var frames: int = _calc_frames(duration, playback)
 
 	var f_start: float = 148.0
@@ -174,11 +187,11 @@ func play_stamp(action: String = "exhibit") -> void:
 
 func play_clue(is_anomaly: bool = false) -> void:
 	# Archival magnifier discovery chime (~0.18s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.19 if is_anomaly else 0.16
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.19 if is_anomaly else 0.16
 	var frames: int = _calc_frames(duration, playback)
 	var half: int = int(float(frames) * 0.5)
 
@@ -205,11 +218,11 @@ func play_clue(is_anomaly: bool = false) -> void:
 
 func play_click() -> void:
 	# Tactile mechanical button / desk lamp / tab click (~0.06s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.06
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.06
 	var frames: int = _calc_frames(duration, playback)
 	var lp: float = 0.0
 
@@ -227,11 +240,11 @@ func play_click() -> void:
 
 func play_slip(is_good: bool = true) -> void:
 	# Pneumatic tube / teleprinter memo receipt (~0.20s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.20
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.20
 	var frames: int = _calc_frames(duration, playback)
 	var split: int = int(float(frames) * 0.48)
 	var lp: float = 0.0
@@ -264,11 +277,11 @@ func play_slip(is_good: bool = true) -> void:
 
 func play_box_drop() -> void:
 	# Heavy cardboard/metal archive crate hitting the desk with a subtle bounce (~0.22s)
-	var playback: AudioStreamGeneratorPlayback = _acquire_playback()
+	var duration: float = 0.22
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
 	if playback == null:
 		return
 
-	var duration: float = 0.22
 	var frames: int = _calc_frames(duration, playback)
 	var bounce_start: float = 0.095
 	var phase_main: float = 0.0
@@ -304,18 +317,81 @@ func play_box_drop() -> void:
 	_push_silence_tail(playback, 48)
 
 
+func play_footstep(step_idx: int = 0) -> void:
+	# Damp concrete staircase footstep with subtle basement echo (~0.13s)
+	var duration: float = 0.13
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
+	if playback == null:
+		return
+
+	var frames: int = _calc_frames(duration, playback)
+	var pitch_shift: float = 1.0 if (step_idx % 2 == 0) else 0.91
+	var phase: float = 0.0
+	var lp: float = 0.0
+
+	for i in range(frames):
+		var t: float = float(i) / MIX_RATE
+		var progress: float = float(i) / float(maxi(frames, 1))
+		var freq: float = lerpf(118.0 * pitch_shift, 44.0, minf(1.0, t / 0.05))
+		phase += TAU * freq / MIX_RATE
+		var heel: float = sin(phase) * minf(1.0, t / 0.004) * exp(-t * 32.0) * 0.56
+		var grit_n: float = _rng.randf_range(-1.0, 1.0)
+		lp += (grit_n - lp) * 0.26
+		var scuff: float = lp * exp(-t * 36.0) * 0.28
+		var echo: float = 0.0
+		if t >= 0.065:
+			var et: float = t - 0.065
+			echo = sin(TAU * 68.0 * et) * exp(-et * 42.0) * 0.18
+		var fade_out: float = 1.0 - maxf(0.0, (progress - 0.84) / 0.16)
+		var sample: float = clampf((heel + scuff + echo) * fade_out * _master_gain, -0.95, 0.95)
+		playback.push_frame(Vector2(sample, sample))
+
+	_push_silence_tail(playback, 40)
+
+
+func play_door_thud() -> void:
+	# Heavy metallic Subsuelo B basement door closing (~0.24s)
+	var duration: float = 0.24
+	var playback: AudioStreamGeneratorPlayback = _acquire_playback(duration)
+	if playback == null:
+		return
+
+	var frames: int = _calc_frames(duration, playback)
+	var phase: float = 0.0
+	var lp: float = 0.0
+
+	for i in range(frames):
+		var t: float = float(i) / MIX_RATE
+		var progress: float = float(i) / float(maxi(frames, 1))
+		var freq: float = lerpf(86.0, 28.0, minf(1.0, t / 0.09))
+		phase += TAU * freq / MIX_RATE
+		var slam: float = sin(phase) * minf(1.0, t / 0.005) * exp(-t * 15.0) * 0.72
+		var clang: float = sin(TAU * 235.0 * t) * exp(-t * 28.0) * 0.16
+		var raw_n: float = _rng.randf_range(-1.0, 1.0)
+		lp += (raw_n - lp) * 0.18
+		var rumble: float = lp * exp(-t * 22.0) * 0.28
+		var fade_out: float = 1.0 - maxf(0.0, (progress - 0.85) / 0.15)
+		var sample: float = clampf((slam + clang + rumble) * fade_out * _master_gain, -0.95, 0.95)
+		playback.push_frame(Vector2(sample, sample))
+
+	_push_silence_tail(playback, 48)
+
+
 # --- Internal Helpers ---
 
-func _acquire_playback() -> AudioStreamGeneratorPlayback:
+func _acquire_playback(duration: float = 0.20) -> AudioStreamGeneratorPlayback:
 	if _muted or _players.is_empty():
 		return null
 
-	var player: AudioStreamPlayer = _players[_next_player_idx]
+	var idx: int = _next_player_idx
+	var player: AudioStreamPlayer = _players[idx]
 	_next_player_idx = (_next_player_idx + 1) % _players.size()
 
 	if player.playing:
 		player.stop()
 	player.play()
+	if idx < _player_stop_timers.size():
+		_player_stop_timers[idx] = duration + 0.06
 
 	var playback: AudioStreamGeneratorPlayback = player.get_stream_playback() as AudioStreamGeneratorPlayback
 	if playback == null:

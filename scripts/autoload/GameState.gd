@@ -8,7 +8,7 @@ signal notebook_updated()
 signal archive_updated()
 signal stats_changed()
 
-const SAVE_PATH: String = "user://archivo_save_v01.json"
+const SAVE_PATH: String = "user://archivo_save_v02.json"
 
 const ACTION_EXHIBIT: String = "exhibit"
 const ACTION_DESTROY: String = "destroy"
@@ -24,7 +24,7 @@ const HEALTH_LABELS: Array[String] = ["Crítico", "Afectado", "Estable", "Bien"]
 
 # Campaign progression
 var week: int = 1
-var max_weeks: int = 1
+var max_weeks: int = 2
 
 # Economy
 var credits: int = 30
@@ -62,7 +62,7 @@ func _ready() -> void:
 
 func reset_new_game() -> void:
 	week = 1
-	max_weeks = 1
+	max_weeks = 2
 
 	credits = 30
 	base_weekly_salary = 40
@@ -712,7 +712,7 @@ func advance_week() -> void:
 
 func get_ending_summary() -> Dictionary:
 	var title: String = "El Engranaje Gris"
-	var body: String = "Sobreviviste otra semana en el Subsuelo B entre sellos húmedos y deudas medidas al centavo."
+	var body: String = "Sobreviviste las dos semanas en el Subsuelo B entre sellos húmedos y deudas medidas al centavo."
 
 	if total_bribes >= 20 and hegemony >= consciousness:
 		title = "Cómplice de las Zonas Claras"
@@ -747,7 +747,7 @@ func save_game() -> bool:
 		deck_used = (deck.get("used_case_ids") as Dictionary).duplicate(true)
 
 	var payload: Dictionary = {
-		"version": "0.1.0-alpha",
+		"version": "0.2.0-alpha",
 		"week": week,
 		"max_weeks": max_weeks,
 		"credits": credits,
@@ -801,7 +801,7 @@ func load_game() -> bool:
 	var data: Dictionary = parsed as Dictionary
 
 	week = int(data.get("week", 1))
-	max_weeks = int(data.get("max_weeks", 1))
+	max_weeks = maxi(2, int(data.get("max_weeks", 2)))
 	credits = int(data.get("credits", 30))
 	base_weekly_salary = int(data.get("base_weekly_salary", 40))
 	week_bonuses = int(data.get("week_bonuses", 0))

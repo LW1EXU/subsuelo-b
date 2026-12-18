@@ -22,3 +22,7 @@ data_*/
 Thumbs.db
 *.tmp
 *.log
+
+# Large visual-review video/gif previews (real game masters are PNG/WAV in assets/sprites/)
+assets/sprites/preview/*.mp4
+assets/sprites/preview/*.gif

@@ -1,0 +1,555 @@
+{
+  "week": 2,
+  "gazette_opening": {
+    "date": "Lunes · Semana 2 · Año 26 de la Mancomunidad (2094)",
+    "headline": "LA MEMORIA ORDENADA GARANTIZA EL AIRE DE TODOS",
+    "body_elite": "La Gaceta de las Zonas Claras felicita al Archivo Único por depurar las remesas de la primera semana. Bajo la dirección editorial de Valeria Koss, el Ministerio de Armonía recuerda que los mitos sobre antiguas huelgas solo enturbian el progreso común bajo los Cinco Anillos.",
+    "body_workers": "El Pulso de los Módulos (hoja suelta): Anoche pegaron en la pared del Módulo 9B un volante viejo sobre la Rebelión de los Filtros del 86. La Guardia lo arrancó antes del alba, pero el barrio se acuerda de quién abrió las llaves cuando los pibes no podían respirar.",
+    "directive": "Directiva Semana 2: Coteje tratados, prefijos de código y fechas de defunción en el Manual físico. Voltee toda fotografía antes de sellar y cruce cada testimonio con los expedientes de la Semana 1."
+  },
+  "cases": [
+    {
+      "id": "w2_c01_acta_hector_castro",
+      "week": 2,
+      "week_min": 2,
+      "requires_figures": ["mateo_brizuela", "lia_navarro"],
+      "introduces_figures": ["hector_castro"],
+      "linked_figures": ["hector_castro", "mateo_brizuela", "lia_navarro", "adrian_solis"],
+      "is_anchor": true,
+      "anchor_order": 1,
+      "code": "MH-86-0412",
+      "doc_type": "dossier",
+      "visitor_type": "resistance",
+      "speaker": "Lía Navarro (Memoria Viva)",
+      "dialogue": "Lía apoya una carpeta manchada de óxido sobre la chapa. «Es del capataz Héctor Castro, del Sector 4. Las Zonas Claras lo llaman saboteador; para nosotros salvó a los chicos en el 86. No traemos créditos, compañero: traemos su guardia escrita».",
+      "org": "Planta de Filtrado Periférica · Sector 4",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "14/11/2086",
+      "title": "Bitácora de Guardia: Apertura de Válvulas del Sector 4",
+      "pages": [
+        "14/11/2086 · Turno Noche.\nLa cúpula cerró el paso de agua limpia hacia las postas respiratorias del Sector 4. Los chicos con bronquitis no aguantan otra madrugada con agua gris.\n\nAbrí la válvula auxiliar B-2 bajo mi sola firma. No rompí caños ni paré bombas: solo devolví el caudal que desviaron hacia Zona Clara.",
+        "Dejo constancia clínica al pie junto al Dr. Mateo Brizuela para que no nos llamen terroristas en la Gaceta.\n\nSi mañana entra la Guardia de Cuencas, que conste que no fue sabotaje: fue auxilio vecinal.\n\nRefrenda atención pediátrica de emergencia: Dr. Mateo Brizuela."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Héctor Castro · Capataz de Filtros",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello, código y fecha 14/11/2086 válidos",
+          "match_text": "14/11/2086",
+          "is_anomaly": false,
+          "note": "Fecha previa a su muerte en custodia (19/11/2086), código MH-86-0412 y Cinco Anillos coinciden con la Rebelión de los Filtros."
+        },
+        {
+          "id": "c2",
+          "label": "Testimonio obrero sin soborno",
+          "match_text": "fue auxilio vecinal",
+          "is_anomaly": false,
+          "note": "Bitácora auténtica firmada junto al Dr. Mateo Brizuela. Exhibirla desafía la versión oficial de las Zonas Claras."
+        }
+      ],
+      "truth": "authentic",
+      "recommended_action": "exhibit",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "EXHIBIDO RETROACTIVAMENTE · BITÁCORA DE HÉCTOR CASTRO",
+        "ticker": "DESCLASIFICACIÓN: Se exhibe bitácora auténtica de Héctor Castro (14/11/2086) avalada por el Dr. Brizuela.",
+        "elite_article": "La Redacción de la Gaceta advierte que glorificar desacatos de 2086 erosiona la disciplina hídrica de los sectores periféricos.",
+        "worker_article": "La bitácora del Viejo Castro salió de Reserva: nadie rompió nada aquella noche, solo les devolvieron el agua a las postas de los chicos.",
+        "hegemony_delta": -2,
+        "consciousness_delta": 3
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -2,
+          "consciousness": 3,
+          "slip": "DOCUMENTO AUTÉNTICO EXHIBIDO (+5 cr.): La bitácora de Héctor Castro ingresa a vitrina. Sello, código y fechas del 86 verificados.",
+          "ticker": "SUBSUELO B: Exhibida bitácora obrera MH-86-0412 de la Rebelión de los Filtros (Sector 4).",
+          "elite_news": {
+            "title": "Preocupante apología de incidentes de 2086",
+            "body": "La Gaceta de las Zonas Claras cuestiona que el Archivo Único exhiba libelos operativos de ex-capataces del Sector 4, recordando que toda alteración de válvulas no autorizada puso en riesgo el equilibrio del sistema."
+          },
+          "worker_news": {
+            "title": "El Viejo Castro vuelve a las paredes del barrio",
+            "body": "El Pulso de los Módulos reparte la hoja de guardia del 14/11/2086 entre lágrimas y bronca: Castro no era un saboteador, fue el hombre que abrió el agua para que nuestros hijos respiraran cinco días antes de morir preso."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 2,
+          "consciousness": -2,
+          "slip": "SANCIÓN POR DESTRUCCIÓN INDEBIDA (-10 cr.): La bitácora MH-86-0412 cumplía todas las normas del Manual y contaba con firma de Brizuela.",
+          "ticker": "ARCHIVO ÚNICO: Incinerado cuaderno de turno sin relevancia institucional de 2086.",
+          "elite_news": {
+            "title": "Pulcritud frente a viejos rencores periféricos",
+            "body": "La Gaceta de las Zonas Claras celebra que el Archivo Único depure papeles apócrifos o carentes de interés público sobre los disturbios del Sector 4."
+          },
+          "worker_news": {
+            "title": "Otra vez queman a nuestros muertos",
+            "body": "El Pulso de los Módulos lamenta que la última guardia escrita de Héctor Castro haya terminado en ceniza. Sin papel que lo pruebe, la Gaceta seguirá llamándolo criminal."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 0,
+          "integrity": 1,
+          "hegemony": 0,
+          "consciousness": 0,
+          "slip": "CUSTODIA INTERNA: Resguardaste la bitácora en RESERVA SECRETA. Evitaste el horno, aunque el barrio aún no conoce la prueba.",
+          "ticker": "SUBSUELO B: Bitácora MH-86-0412 derivada a caja de Reserva.",
+          "elite_news": {
+            "title": "Cautela ante documentos conflictivos de 2086",
+            "body": "La Gaceta de las Zonas Claras considera prudente mantener fuera de las vitrinas cualquier registro ligado a conflictos sindicales del pasado."
+          },
+          "worker_news": {
+            "title": "La letra de Castro espera bajo llave",
+            "body": "Lía Navarro confirma que el cuaderno no fue quemado, pero los vecinos del Sector 4 preguntan cuándo habrá coraje para mostrar quién dijo la verdad en 2086."
+          }
+        }
+      }
+    },
+    {
+      "id": "w2_c02_tratado_juntas_falso",
+      "week": 2,
+      "week_min": 2,
+      "requires_figures": ["maximo_vance_keller", "clara_lindqvist"],
+      "introduces_figures": ["valeria_koss"],
+      "linked_figures": ["valeria_koss", "maximo_vance_keller", "clara_lindqvist", "rosaura_mendez"],
+      "is_anchor": true,
+      "anchor_order": 2,
+      "code": "AU-66-0519",
+      "doc_type": "letter",
+      "visitor_type": "supervisor",
+      "speaker": "Valeria Koss · Prensa Cultural",
+      "dialogue": "Sostiene la hoja con dedos perfumados de colonia cítrica. «Un hallazgo precioso de 2066, archivista. Prueba que los consorcios ya eran dueños legítimos antes del Pacto. Séllelo en EXHIBIR para nuestra edición dominical».",
+      "org": "Secretaría de Transición Hídrica",
+      "motto": "Acuerdo de Juntas Hídricas Australes",
+      "seal_symbol": "≡ ≡ ≡",
+      "seal_label": "Sello Territorial de Tres Barras",
+      "date_text": "18/08/2066",
+      "title": "Anexo de Cesión Perpetua · Cuenca Sur al Consorcio Boreal",
+      "pages": [
+        "En cumplimiento del Acuerdo de Juntas Hídricas Australes (14/03/2051), las juntas del sur ceden a perpetuidad los derechos exclusivos de la Cuenca Sur al Consorcio Hídrico Boreal de Máximo Vance-Keller.\n\nEsta transferencia fue homologada bajo el Decreto de Clausura de Museos y Archivo Único para garantizar la custodia pacífica de las reservas."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Delegación de Juntas Australes",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Código AU- anterior a 2079",
+          "match_text": "AU-66-0519",
+          "is_anomaly": true,
+          "note": "ANACRONISMO DE CÓDIGO Y DECRETO: El Archivo Único y el prefijo AU- fueron creados recién el 03/04/2079. Un acta de 2066 debía usar prefijo REG- o JHA- y jamás podía citar el Decreto de 2079."
+        },
+        {
+          "id": "c2",
+          "label": "Cláusula prohibida por el Acuerdo de 2051",
+          "match_text": "ceden a perpetuidad los derechos exclusivos de la Cuenca Sur",
+          "is_anomaly": true,
+          "note": "CONTRADICCIÓN DE TRATADO: Según Tratados y Códigos del Manual, el Acuerdo de Juntas Hídricas Australes (2051) prohibió expresamente toda cesión perpetua a consorcios privados hasta 2068."
+        }
+      ],
+      "truth": "forgery",
+      "recommended_action": "destroy",
+      "can_retro_declassify": false,
+      "retro_override": null,
+      "outcomes": {
+        "exhibit": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 3,
+          "consciousness": -2,
+          "slip": "FALTA GRAVE (-10 cr.): Validaste una falsificación con código AU- inexistente en 2066, cita al Decreto de 2079 y cláusula prohibida por el Acuerdo de 2051.",
+          "ticker": "VITRINA CENTRAL: Exhibido supuesto anexo de 2066 que legitima concesiones perpetuas del Consorcio Boreal.",
+          "elite_news": {
+            "title": "Valeria Koss publica prueba fundacional de la propiedad boreal",
+            "body": "La Gaceta de las Zonas Claras dedica su portada al acta de 2066, afirmando que las juntas regionales cedieron voluntariamente la Cuenca Sur dos años antes del Pacto de Ginebra-Sur."
+          },
+          "worker_news": {
+            "title": "Ni las fechas de sus propios decretos respetan",
+            "body": "El Pulso de los Módulos señala la trampa: todo viejo de la cuenca recuerda que el Acuerdo de 2051 prohibía vender el agua a perpetuidad y que el Archivo Único nació en el 79. Alguien firmó sin abrir el Manual."
+          }
+        },
+        "destroy": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -2,
+          "consciousness": 2,
+          "slip": "FALSIFICACIÓN DETECTADA (+5 cr.): Excelente cotejo de Tratados y Códigos. El prefijo AU- de 2079 y la violación del Acuerdo de 2051 delataron la maniobra de Koss.",
+          "ticker": "SUBSUELO B: Incinerado anexo apócrifo AU-66-0519 por anacronismo de tratado y código.",
+          "elite_news": {
+            "title": "Edición dominical de la Gaceta sufre ajuste técnico",
+            "body": "Valeria Koss minimiza el descarte de un documento de 2066 por «inconsistencias de transcripción archivística», asegurando que la legitimidad del Consorcio Boreal no depende de un solo folio."
+          },
+          "worker_news": {
+            "title": "El sello Tres Barras no tapa la mentira",
+            "body": "El Pulso de los Módulos celebra que alguien leyera el Manual de Tratados: quisieron colar un papel de 2066 con códigos del 79 para decirnos que siempre fuimos propiedad de Vance-Keller."
+          }
+        },
+        "reserve": {
+          "ok": false,
+          "money": -5,
+          "integrity": -1,
+          "hegemony": 1,
+          "consciousness": -1,
+          "slip": "OBSERVACIÓN (-5 cr.): El Manual de Tratados probaba de forma concluyente la falsificación (código AU- de 2079 y cláusula imposible en 2051–2067). Correspondía DESTRUIR.",
+          "ticker": "ARCHIVO ÚNICO: Expediente AU-66-0519 retenido en Reserva bajo reclamo de Prensa Cultural.",
+          "elite_news": {
+            "title": "Demora injustificada en sala de preclasificación",
+            "body": "La Gaceta de las Zonas Claras critica que empleados subalternos frenen documentos históricos avalados por la Secretaría de Prensa Cultural."
+          },
+          "worker_news": {
+            "title": "Una estafa tan obvia merece fuego, no archivo",
+            "body": "El Pulso de los Módulos advierte que guardar una falsificación de Valeria Koss en Reserva le deja abierta la puerta para volver a imprimirla mañana."
+          }
+        }
+      }
+    },
+    {
+      "id": "w2_c03_foto_rebelion_86",
+      "week": 2,
+      "week_min": 2,
+      "requires_figures": ["hector_castro", "adrian_solis"],
+      "introduces_figures": [],
+      "linked_figures": ["hector_castro", "adrian_solis", "lia_navarro", "clara_lindqvist"],
+      "is_anchor": true,
+      "anchor_order": 3,
+      "code": "MH-86-0918",
+      "doc_type": "photo",
+      "visitor_type": "chute",
+      "speaker": "Tubo Neumático · Lote de Decomisos",
+      "dialogue": "La cápsula cae golpeando la chapa con fuerza. Adentro viene una fotografía partida en diagonal, con olor a hollín viejo y una goma elástica reseca.",
+      "org": "Prensa Oficial · Zona Clara Sur",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "19/11/2086",
+      "title": "Fotografía Decomisada: Despeje de la Planta Sector 4",
+      "pages": [
+        "[FOTOGRAFÍA EN BROMURO · ESQUINA DERECHA QUEMADA]\n\nFrente al portón del Sector 4, patrullas posan en calma bajo un cartel recién colgado: «Servicio Normalizado tras Falla Eléctrica».\n\nEn el piso, fuera de foco, se distingue un casco azul de capataz junto a un charco oscuro.\n\nEpígrafe impreso: «Resolución pacífica del incidente técnico · Noviembre 2086»."
+      ],
+      "back_note": "19/11/2086 · 02:10 hs. Castro no se resistió ni hubo falla eléctrica. El Cnel. (R) Adrián Solís dirigió al pelotón y ordenó borrar los registros médicos del traslado. — Auxiliar M. Ferreyra",
+      "back_stamp": "CUSTODIA INTERIOR · SECTOR 4 · NO EXHIBIR",
+      "signature": "Prensa Oficial · Archivo MH-86",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Fecha 19/11/2086 coincide con muerte de Castro",
+          "match_text": "19/11/2086",
+          "is_anomaly": false,
+          "note": "El sello ○○○○○, el código MH-86-0918 y la fecha coinciden exactamente con el día en que Héctor Castro murió bajo custodia."
+        },
+        {
+          "id": "c2",
+          "label": "Reverso: Solís activo en 2086 y borrado médico",
+          "match_text": "El Cnel. (R) Adrián Solís dirigió al pelotón y ordenó borrar los registros médicos",
+          "is_anomaly": false,
+          "note": "PRUEBA DE REVERSO: Aunque Adrián Solís figuraba retirado desde 2082, dirigió el operativo del Sector 4 y encubrió la muerte de Castro."
+        }
+      ],
+      "truth": "authentic_compromise",
+      "recommended_action": "exhibit",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "EXHIBIDO RETROACTIVAMENTE · FOTO DEL DESPEJE DE 2086",
+        "ticker": "DESCLASIFICACIÓN: Exhibida foto original del 19/11/2086 que vincula al Cnel. Solís con la muerte de Castro.",
+        "elite_article": "Voceros de Zona Clara Norte califican de apócrifa cualquier anotación trasera contra el retirado Cnel. Adrián Solís.",
+        "worker_article": "La foto del Sector 4 salió a la luz: no hubo falla eléctrica sino un pelotón comandado por el propio Solís y partes médicos borrados.",
+        "hegemony_delta": -2,
+        "consciousness_delta": 3
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": true,
+          "money": 5,
+          "integrity": 2,
+          "hegemony": -2,
+          "consciousness": 3,
+          "slip": "PIEZA AUTÉNTICA EXHIBIDA (+5 cr.): Volteaste la foto y revelaste la nota de 2086 que implica al Cnel. Solís en la muerte de Héctor Castro.",
+          "ticker": "VITRINA CENTRAL: Foto de 2086 expone presencia del Cnel. Solís en el operativo mortal del Sector 4.",
+          "elite_news": {
+            "title": "Indignación en Zona Clara por difamación a oficial retirado",
+            "body": "La Gaceta de las Zonas Claras denuncia que el Archivo Único exhiba una foto dañada con un garabato sin verificar en su dorso para manchar la foja de servicios del benemérito Cnel. Adrián Solís."
+          },
+          "worker_news": {
+            "title": "El casco azul en el charco tenía dueño y asesino",
+            "body": "El Pulso de los Módulos imprime la toma del 19/11/2086: Solís nunca estuvo retirado de verdad. Bajó de su finca purificada para mandar el pelotón que nos quitó al Viejo Castro."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 2,
+          "consciousness": -2,
+          "slip": "DESTRUCCIÓN DE PRUEBA HISTÓRICA (-10 cr.): La foto y el parte manuscrito de 2086 eran auténticos y completaban el caso de Héctor Castro.",
+          "ticker": "SUBSUELO B: Incinerada fotografía deteriorada de 2086 sin registro de valor.",
+          "elite_news": {
+            "title": "Limpieza gráfica en depósitos del Sector 4",
+            "body": "La Gaceta de las Zonas Claras agradece el descarte de material fotográfico quemado que solo reproducía rumores infundados sobre la falla eléctrica de 2086."
+          },
+          "worker_news": {
+            "title": "Quemaron el último testigo del portón",
+            "body": "El Pulso de los Módulos avisa que la foto de la madrugada del 19/11 se hizo humo en el Subsuelo B. Solís vuelve a dormir tranquilo bajo su cúpula."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 0,
+          "integrity": 1,
+          "hegemony": 0,
+          "consciousness": 0,
+          "slip": "CUSTODIA TEMPORAL: Guardaste la foto en RESERVA SECRETA. El parte sobre Solís sigue intacto, aunque fuera de las vitrinas.",
+          "ticker": "ARCHIVO ÚNICO: Fotografía MH-86-0918 retenida en Reserva Interna.",
+          "elite_news": {
+            "title": "Fotografía de 2086 bajo revisión reservada",
+            "body": "La Gaceta de las Zonas Claras respalda no exhibir fotografías mutiladas con inscripciones no oficiales en el reverso."
+          },
+          "worker_news": {
+            "title": "La verdad está boca abajo en un cajón",
+            "body": "El Pulso de los Módulos respira porque no se quemó la foto, pero exige que se muestre quién dio la orden la noche que cayó Castro."
+          }
+        }
+      }
+    },
+    {
+      "id": "w2_c04_dossier_cruzado_herrera",
+      "week": 2,
+      "week_min": 2,
+      "requires_figures": ["tomas_herrera", "rosaura_mendez", "maximo_vance_keller", "amara_okafor"],
+      "introduces_figures": [],
+      "linked_figures": ["tomas_herrera", "rosaura_mendez", "maximo_vance_keller", "amara_okafor", "clara_lindqvist"],
+      "is_anchor": true,
+      "anchor_order": 4,
+      "code": "MH-73-0615",
+      "doc_type": "dossier",
+      "visitor_type": "chute",
+      "speaker": "Tubo Neumático · Remesa Especial de Armonía",
+      "dialogue": "Un expediente impecable, cosido con hilo nuevo. En la tapa alguien dejó una marca apresurada en grafito: «Cotejar con la nota de Méndez (69) y la foto de Herrera (71)».",
+      "org": "Dirección de Concordia · Ministerio de Armonía",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "15/06/2073",
+      "title": "Acta de Reconciliación Técnica · Cuenca Austral",
+      "pages": [
+        "PRIMERA FOJA · RECTIFICACIÓN DE CAMPO (15/06/2073)\nEl Ing. Tomás Herrera comparece voluntariamente ante la Auditoría de Ginebra-Sur para rectificar sus anotaciones de 2071 sobre la Planta Norte.\n\nDeclara que jamás existió desalojo armado ni intervención del Cnel. Adrián Solís en favor del consorcio de Máximo Vance-Keller.",
+        "SEGUNDA FOJA · SOBRE EL ARCHIVO AUSTRAL\nAsimismo, Herrera certifica que Rosaura Méndez dejó su cargo en 2070 por jubilación voluntaria en Zona Clara, entregando personalmente las cajas 14 a 19 al Ministerio de Armonía.\n\nSuscribe la conformidad técnica de las reservas la Dra. Amara Okafor.",
+        "TERCERA FOJA · CIERRE DEFINITIVO\nCon esta declaración jurada de 2073 quedan anuladas toda denuncia de desvíos hídricos hacia cúpulas privadas y toda sospecha administrativa sobre el Consorcio Boreal.\n\nRefrenda: Dirección de Concordia · Ministerio de Armonía."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Ing. Tomás Herrera · Dirección de Concordia",
+      "bribe": null,
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sellos, código y fechas de vida correctos",
+          "match_text": "15/06/2073",
+          "is_anomaly": false,
+          "note": "Trampa formal: en junio de 2073 los Cinco Anillos, el código MH-73-0615 y las vidas de Herrera y Okafor eran válidos. El engaño está en los hechos."
+        },
+        {
+          "id": "c2",
+          "label": "Contradice a Méndez (2069) y a Herrera (2071)",
+          "match_text": "jubilación voluntaria en Zona Clara",
+          "is_anomaly": true,
+          "note": "CRUCE CON SEMANA 1: Rosaura Méndez pidió ocultar las cajas 14 a 19 del Ministerio antes de desaparecer en 2070 (MH-69-0108); jamás se jubiló en Zona Clara. Además, Herrera denunció el desalojo de Solís en 2071 (MH-71-0219)."
+        },
+        {
+          "id": "c3",
+          "label": "Falsa conformidad de Okafor en 2073",
+          "match_text": "Suscribe la conformidad técnica de las reservas la Dra. Amara Okafor",
+          "is_anomaly": true,
+          "note": "CRUCE DE FIGURAS: Entre 2063 y 2074 la Dra. Okafor investigaba los desvíos clandestinos de Vance-Keller (caso MH-74-0909); nunca avaló el cierre de causas contra el Consorcio Boreal."
+        }
+      ],
+      "truth": "forgery",
+      "recommended_action": "destroy",
+      "can_retro_declassify": false,
+      "retro_override": null,
+      "outcomes": {
+        "exhibit": {
+          "ok": false,
+          "money": -10,
+          "integrity": -3,
+          "hegemony": 3,
+          "consciousness": -2,
+          "slip": "ERROR GRAVE (-10 cr.): Te dejaste engañar por sellos impecables de 2073. Este expediente contradecía directamente la carta de Méndez (69), la foto de Herrera (71) y las auditorías de Okafor.",
+          "ticker": "VITRINA CENTRAL: Exhibida supuesta retractación de Tomás Herrera absolviendo a Solís y Vance-Keller.",
+          "elite_news": {
+            "title": "El Ing. Herrera y Rosaura Méndez desmienten viejas leyendas negras",
+            "body": "La Gaceta de las Zonas Claras celebra la exhibición del acta de 2073, que demuestra que Rosaura Méndez se retiró en paz y que las acusaciones contra Vance-Keller fueron simples errores juveniles."
+          },
+          "worker_news": {
+            "title": "Nos reescriben el pasado frente a los ojos",
+            "body": "El Pulso de los Módulos brama de bronca: ¡en el 69 Méndez escondía las cajas y en el 71 Herrera escribía el desalojo! Quien validó esta carpeta del 73 tiró por la borda todo el archivo de la semana pasada."
+          }
+        },
+        "destroy": {
+          "ok": true,
+          "money": 5,
+          "integrity": 3,
+          "hegemony": -2,
+          "consciousness": 2,
+          "slip": "CRUCE MAGISTRAL (+5 cr.): Aunque sellos y fechas de 2073 eran perfectos, cruzaste la nota de Méndez (69), la foto de 2071 y el historial de Okafor. Falsificación al horno.",
+          "ticker": "SUBSUELO B: Incinerado dossier MH-73-0615 tras detectar contradicción con expedientes de 2069 y 2071.",
+          "elite_news": {
+            "title": "Lamentable pérdida de acta de concordia de 2073",
+            "body": "La Gaceta de las Zonas Claras protesta por la destrucción de un documento formalmente intachable que cerraba viejas fricciones sobre la Cuenca Austral."
+          },
+          "worker_news": {
+            "title": "Memoria larga contra tinta limpia",
+            "body": "El Pulso de los Módulos aplaude al archivista del Subsuelo B: no bastó con imprimir un sello prolijo del 73 para borrar la desaparición de Rosaura Méndez ni las notas de Herrera."
+          }
+        },
+        "reserve": {
+          "ok": false,
+          "money": -5,
+          "integrity": -1,
+          "hegemony": 1,
+          "consciousness": -1,
+          "slip": "OBSERVACIÓN (-5 cr.): Ya contabas en tu archivo con las pruebas de 2069, 2071 y la ficha de Okafor para probar la falsedad de esta acta y enviarla a DESTRUIR.",
+          "ticker": "ARCHIVO ÚNICO: Acta MH-73-0615 inmovilizada en Reserva por conflicto con expedientes previos.",
+          "elite_news": {
+            "title": "Burocracia obstinada frena actas de reconciliación",
+            "body": "La Gaceta de las Zonas Claras acusa al Subsuelo B de sembrar sospechas sobre declaraciones firmadas ante Ginebra-Sur."
+          },
+          "worker_news": {
+            "title": "No se puede dudar entre Méndez y sus verdugos",
+            "body": "El Pulso de los Módulos recuerda que si ya tenías la carta de Méndez del 69 y la foto del 71, esa acta del 73 era mentira pura."
+          }
+        }
+      }
+    },
+    {
+      "id": "w2_c05_climax_vance_koss",
+      "week": 2,
+      "week_min": 2,
+      "requires_figures": ["valeria_koss", "maximo_vance_keller", "mateo_brizuela", "lia_navarro"],
+      "introduces_figures": [],
+      "linked_figures": ["valeria_koss", "maximo_vance_keller", "mateo_brizuela", "lia_navarro", "hector_castro", "clara_lindqvist"],
+      "is_anchor": true,
+      "anchor_order": 5,
+      "is_finale": true,
+      "code": "MH-92-1104",
+      "doc_type": "dossier",
+      "visitor_type": "elite",
+      "speaker": "Emisario de la Casa Vance-Keller",
+      "dialogue": "El mismo abrigo gris de la semana pasada apoya un sobre aún más grueso. «Tomás volvió a toser anoche en el Módulo 9B, ¿verdad? Sesenta créditos limpios pagan nebulizador propio y comida para un mes. Queme estas cuentas del 92».",
+      "org": "Prensa Cultural · Consorcio Hídrico Boreal",
+      "motto": "Una Sola Raza, Un Solo Destino",
+      "seal_symbol": "○○○○○",
+      "seal_label": "Cinco Anillos · Mancomunidad Humana",
+      "date_text": "04/11/2092",
+      "title": "Planilla Conjunta: Presupuesto de Silencio y Filtros Periféricos",
+      "pages": [
+        "DE: Valeria Koss (Prensa Cultural)\nPARA: Máximo Vance-Keller (Consorcio Boreal)\n\nAdjunto balance anual de «Armonía Periférica». Destinamos 420.000 créditos en suplementos escolares y radios para atribuir la bronquitis infantil al clima estacional, mientras recortamos otro 22% el recambio de filtros en los sectores 4 y 9B.",
+        "El Dr. Mateo Brizuela volvió a remitir datos pediátricos que vinculan el smog con las tomas boreales, y Lía Navarro imprime copias de la bitácora de Castro.\n\nSolicito autorizar la partida de contención en el Archivo Único y purgar todo registro anterior a 2090."
+      ],
+      "back_note": "",
+      "back_stamp": "",
+      "signature": "Valeria Koss · Redacción Central",
+      "bribe": {
+        "sender": "Casa Vance-Keller & Prensa Cultural",
+        "text": "Tu hijo Tomás necesita nebulizador continuo y el invierno aprieta el Módulo 9B. Estampá DESTRUIR sobre esta planilla de 2092 y te llevás 60 créditos limpios antes de subir el montacargas.",
+        "amount": 60,
+        "target_action": "destroy"
+      },
+      "clues": [
+        {
+          "id": "c1",
+          "label": "Sello y código 2092 válidos",
+          "match_text": "04/11/2092",
+          "is_anomaly": false,
+          "note": "Documento interno auténtico de hace apenas dos años: sello ○○○○○, código MH-92-1104 y firmantes activos en 2092."
+        },
+        {
+          "id": "c2",
+          "label": "Recorte de filtros en tu propio Módulo 9B",
+          "match_text": "recortamos otro 22% el recambio de filtros en los sectores 4 y 9B",
+          "is_anomaly": false,
+          "note": "PRUEBA DIRECTA: La misma élite que te ofrece 60 créditos recortó los filtros del Módulo 9B donde vive Tomás y pagó 420.000 créditos en propaganda para culpar al clima."
+        }
+      ],
+      "truth": "authentic_compromise",
+      "recommended_action": "exhibit",
+      "can_retro_declassify": true,
+      "retro_override": {
+        "new_status_label": "DESCLASIFICADO · PLANILLA DE PROPAGANDA Y RECORTE DE FILTROS (2092)",
+        "ticker": "ESCÁNDALO EN LOS MÓDULOS: Desclasificada planilla de 2092 de Valeria Koss y Vance-Keller sobre recorte de filtros en 9B.",
+        "elite_article": "La Casa Vance-Keller y la Redacción Central declaran el estado de emergencia informativa tras la filtración de partidas presupuestarias de 2092.",
+        "worker_article": "¡Nos venden la enfermedad y nos compran el cuento! Pagaron 420.000 créditos para culpar al invierno mientras cortaban los filtros del 4 y del 9B.",
+        "hegemony_delta": -3,
+        "consciousness_delta": 4
+      },
+      "outcomes": {
+        "exhibit": {
+          "ok": true,
+          "money": 5,
+          "integrity": 3,
+          "hegemony": -3,
+          "consciousness": 4,
+          "slip": "INTEGRIDAD INQUEBRANTABLE (+5 cr.): Rechazaste 60 créditos y exhibiste la planilla MH-92-1104. El fraude mediático de Koss y Vance-Keller quedó expuesto.",
+          "ticker": "CRISIS DE HEGEMONÍA: Exhibida planilla de 2092 que prueba recorte de filtros en Sector 4 y Módulo 9B.",
+          "elite_news": {
+            "title": "Alerta máxima por filtración sediciosa en el Archivo Único",
+            "body": "La Gaceta de las Zonas Claras, en edición de emergencia, califica la planilla de 2092 como un borrador contable manipulado por células extremistas y exige cerrar de inmediato la sala de exhibiciones del Subsuelo B."
+          },
+          "worker_news": {
+            "title": "420.000 créditos para mentir sobre la tos de nuestros hijos",
+            "body": "El Pulso de los Módulos recorre cada bloque del 9B y del Sector 4: mientras Valeria Koss pagaba suplementos escolares culpando al clima, Vance-Keller recortaba un 22% los filtros que nos dejan respirar. Hoy alguien abajo no aceptó sesenta monedas por nuestra salud."
+          }
+        },
+        "destroy": {
+          "ok": false,
+          "money": 0,
+          "integrity": -4,
+          "hegemony": 3,
+          "consciousness": -3,
+          "slip": "SOBORNO COBRADO (+60 cr. limpios): La planilla MH-92-1104 ardió sin dejar rastro. Compraste aire para tu casa hoy, pero enterraste por qué se ahogan los Módulos.",
+          "ticker": "BOLETÍN DE CIERRE: Turno de Semana 2 finalizado sin observaciones en el Subsuelo B.",
+          "elite_news": {
+            "title": "Ejemplar serenidad en los barrios ante el frío estacional",
+            "body": "Valeria Koss firma una editorial optimista en la Gaceta agradeciendo la madurez de las familias obreras y anunciando nuevos suplementos educativos financiados por la Casa Vance-Keller."
+          },
+          "worker_news": {
+            "title": "Humo caro en la chimenea del Subsuelo",
+            "body": "El Pulso de los Módulos reporta una columna de humo negro al cierre de la semana y silencio en las vitrinas. Alguien cambió sesenta créditos limpios por el derecho de nuestros pibes a saber por qué tosen."
+          }
+        },
+        "reserve": {
+          "ok": true,
+          "money": 0,
+          "integrity": 1,
+          "hegemony": 0,
+          "consciousness": 1,
+          "slip": "SOBRE RECHAZADO, PRUEBA GUARDADA: Dejaste pasar los 60 créditos y sellaste la planilla en RESERVA SECRETA. Sigue viva para el día en que decidas sacarla.",
+          "ticker": "SUBSUELO B: Planilla MH-92-1104 retenida en Reserva Interna ante presión de emisarios.",
+          "elite_news": {
+            "title": "Severa advertencia disciplinaria al personal de archivo",
+            "body": "La Gaceta de las Zonas Claras recuerda que retener balances internos recientes de los consorcios fundadores acarrea consecuencias administrativas irreversibles."
+          },
+          "worker_news": {
+            "title": "Sesenta créditos volvieron por donde vinieron",
+            "body": "El Pulso de los Módulos sabe que el emisario bajó con sobre gordo y subió con la cara larga. La planilla del 92 sigue encerrada en el subsuelo, esperando que alguien se anime a abrir la caja."
+          }
+        }
+      }
+    }
+  ]
+}

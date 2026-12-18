@@ -1,24 +1,29 @@
 {
   "rules": [
     {
+      "title": "LECTURA DIRECTA Y COTEJO EN MESA",
+      "tag": "MÉTODO",
+      "text": "En el Subsuelo B no existen escáneres ni lupas automáticas: toda verificación depende de tu ojo y lectura atenta. Abrí cada documento, pasá sus páginas, volteá las fotografías para leer el reverso y contrastá fechas, tratados, códigos, sellos y firmas directamente contra este Manual físico y tu Libreta de Apuntes."
+    },
+    {
       "title": "SELLO VERDE · EXHIBIR",
       "tag": "EXHIBIR",
-      "text": "Habilita el documento para las vitrinas del Archivo Único y su difusión pública. Usalo únicamente cuando la fecha, el sello, la firma y los hechos históricos sean auténticos y verificables. Exhibir piezas que exponen abusos pasados reduce la hegemonía oficial y eleva la conciencia periférica, pero puede incomodar a las Zonas Claras."
+      "text": "Estampalo físicamente sobre el papel para habilitarlo en las vitrinas del Archivo Único y su difusión pública. Usalo únicamente cuando la fecha, el código, el sello, los tratados citados y los hechos históricos sean auténticos. Exhibir abusos pasados debilita el relato oficial y eleva la conciencia periférica, pero incomoda a las Zonas Claras."
     },
     {
       "title": "SELLO ROJO · DESTRUIR",
       "tag": "DESTRUIR",
-      "text": "Envía el expediente al incinerador del Subsuelo B. Debe aplicarse a toda falsificación humana detectada mediante el Manual o el cruce de personajes. Atención: emisarios privados pueden ofrecer créditos limpios para que destruyas documentos auténticos e incómodos. Quemar una verdad histórica consolida el relato oficial."
+      "text": "Envía el expediente al incinerador del Subsuelo B. Debe estamparse sobre toda falsificación humana detectada por anacronismo de sellos, códigos de tratado imposibles, menciones a IAs post-2062 o contradicción con figuras verificadas. Atención: emisarios privados deslizan créditos limpios para que quemes documentos auténticos e incómodos."
     },
     {
       "title": "SELLO ÁMBAR · RESERVA SECRETA",
       "tag": "RESERVA SECRETA",
-      "text": "Retiene el expediente bajo custodia interna sin exhibirlo ni destruirlo. Es el protocolo indicado para documentos formalmente correctos pero de contexto ambiguo, sin sello secundario o con testimonios aún no corroborados. No otorga bonificación inmediata ni multa, y preserva la pieza para futuras revisiones."
+      "text": "Retiene el expediente bajo custodia interna sin exhibirlo ni destruirlo. Es el sello indicado para piezas formalmente válidas pero incompletas, sin anexos ni contrarregistro, o con hechos aún sin corroborar. Preserva el documento en tu registro para futura revisión."
     },
     {
       "title": "DESCLASIFICACIÓN RETROACTIVA",
       "tag": "REVISIÓN",
-      "text": "Los expedientes enviados a RESERVA SECRETA —o cuya autenticidad cambie tras nuevos hallazgos— quedan abiertos en tu registro histórico. Cuando un caso posterior aporte pruebas concluyentes sobre una figura vinculada, podés reabrir el expediente antiguo y emitir un veredicto definitivo."
+      "text": "Los expedientes guardados en RESERVA SECRETA —o cuyo sentido cambie tras nuevas pruebas— permanecen abiertos en tu Libreta y archivo histórico. Cuando un caso posterior confirme la verdad de un papel antiguo, podés reabrirlo y sellar su veredicto definitivo."
     }
   ],
   "timeline": [
@@ -29,18 +34,18 @@
     },
     {
       "year": 2051,
-      "title": "Guerras de las Cuencas",
-      "text": "Racionamiento civil estricto en el hemisferio sur. Los gobiernos regionales crean guardias armadas para proteger embalses y plantas potabilizadoras."
+      "title": "Guerras de las Cuencas · Acuerdo Austral",
+      "text": "Racionamiento civil estricto en el sur. El 14/03/2051 se firma el Acuerdo de Juntas Hídricas Australes, que prohíbe concesiones perpetuas a consorcios privados."
     },
     {
       "year": 2059,
       "title": "Moratoria del Silicio",
-      "text": "Impulsada por la hidróloga Dra. Amara Okafor. Se prohíbe construir nuevos centros de cómputo por su consumo masivo de agua dulce para refrigeración."
+      "text": "Impulsada por la hidróloga Dra. Amara Okafor el 08/08/2059. Prohíbe construir nuevos centros de cómputo por su consumo masivo de agua dulce para refrigeración."
     },
     {
       "year": 2062,
       "title": "Tratado de Desconexión Total (Fin de la IA)",
-      "text": "Disolución global y definitiva de toda inteligencia artificial. Se desmantelan los servidores y toda burocracia vuelve al papel, la tinta y la firma humana. Cualquier mención a IAs activas después de 2062 es anacrónica."
+      "text": "Firmado el 21/10/2062. Disolución global y definitiva de toda inteligencia artificial. Se desmantelan los servidores y toda burocracia vuelve al papel, la tinta y la firma humana. Cualquier mención a IAs activas desde 2063 en adelante es falsa."
     },
     {
       "year": 2064,
@@ -50,7 +55,7 @@
     {
       "year": 2068,
       "title": "Pacto de Ginebra-Sur · Mancomunidad Humana",
-      "text": "Abolición de fronteras nacionales y nacimiento del gobierno único bajo el lema «Una Sola Raza, Un Solo Destino» y el emblema de los Cinco Anillos (○○○○○). Se prohíben los sellos territoriales de tres barras (≡ ≡ ≡)."
+      "text": "Vigencia desde el 01/01/2068. Abolición de fronteras nacionales y nacimiento del gobierno único bajo el lema «Una Sola Raza, Un Solo Destino», el emblema de los Cinco Anillos (○○○○○) y el prefijo MH-. Se prohíben los sellos territoriales de tres barras (≡ ≡ ≡)."
     },
     {
       "year": 2070,
@@ -65,17 +70,68 @@
     {
       "year": 2079,
       "title": "Clausura de Museos Regionales · Archivo Único",
-      "text": "El Ministerio de Armonía centraliza todos los acervos locales en el Archivo Único y habilita el Subsuelo B para purgar remanentes sin catalogar."
+      "text": "Decreto del 03/04/2079. El Ministerio de Armonía centraliza todos los acervos locales en el Archivo Único (código AU-) y habilita el Subsuelo B para purgar remanentes."
     },
     {
       "year": 2086,
       "title": "Rebelión de los Filtros (Sector 4)",
-      "text": "Huelga obrera en los Módulos Periféricos por el reparto de agua gris y el aumento de bronquitis infantil. Surge de manera subterránea la red Memoria Viva."
+      "text": "Huelga obrera en los Módulos Periféricos por el reparto de agua gris y la bronquitis infantil. El 14/11/2086 el capataz Héctor Castro abrió válvulas para las postas infantiles; murió bajo custodia el 19/11/2086. Surge Memoria Viva."
     },
     {
       "year": 2094,
       "title": "Presente · Año 26 de la Mancomunidad",
-      "text": "La hegemonía de las Zonas Claras convive con el descontento silencioso de los Módulos. En el Subsuelo B, cada papel sellado decide qué pasado se recuerda."
+      "text": "La hegemonía cultural de las Zonas Claras convive con el descontento de los Módulos. En el Subsuelo B, cada sello físico decide qué pasado se recuerda."
+    }
+  ],
+  "treaties_and_codes": [
+    {
+      "year": 2051,
+      "name": "Acuerdo de Juntas Hídricas Australes (14/03/2051)",
+      "code_prefix": "REG-AA-NNNN / JHA-AA-NNNN",
+      "signatories": "Confederación Austral y Juntas Regionales de Riego",
+      "summary": "Norma pre-Pacto bajo Sello de Tres Barras (≡ ≡ ≡). Prohibió expresamente toda cesión o concesión perpetua de cuencas a consorcios privados hasta su disolución en 2068."
+    },
+    {
+      "year": 2059,
+      "name": "Moratoria del Silicio (08/08/2059)",
+      "code_prefix": "REG-59-NNNN / MS-59-NNNN",
+      "signatories": "Dra. Amara Okafor, Confederación Austral y Juntas Técnicas",
+      "summary": "Prohibió ampliar centros de cómputo de IA por su consumo de agua dulce. Todo expediente técnico previo a 2068 debe portar prefijo REG- o JHA- y sello ≡ ≡ ≡."
+    },
+    {
+      "year": 2062,
+      "name": "Tratado de Desconexión Total (21/10/2062)",
+      "code_prefix": "REG-62-NNNN / TDT-62-NNNN",
+      "signatories": "Juntas Hídricas Regionales y Directorios Tecnológicos del Norte",
+      "summary": "Ordenó la disolución global y definitiva de toda inteligencia artificial. Desde el 22/10/2062 no existe IA operativa alguna; toda referencia a peritajes algorítmicos posteriores es apócrifa."
+    },
+    {
+      "year": 2068,
+      "name": "Pacto de Ginebra-Sur (01/01/2068)",
+      "code_prefix": "MH-AA-NNNN",
+      "signatories": "Máximo Vance-Keller (Consorcio Boreal) y Directorios del Norte",
+      "summary": "Fundó la Mancomunidad Humana, impuso el lema «Una Sola Raza, Un Solo Destino», el emblema de Cinco Anillos (○○○○○) y el prefijo obligatorio MH-AA-NNNN (AA = año de emisión)."
+    },
+    {
+      "year": 2074,
+      "name": "Protocolo Sanitario y Acta de Defunción Okafor (12/09/2074)",
+      "code_prefix": "MH-74-NNNN",
+      "signatories": "Ministerio de Armonía (Comisaria Clara Lindqvist)",
+      "summary": "Oficializó el deceso de la Dra. Amara Okafor el 12/09/2074. Cualquier inspección, dictamen o firma presencial atribuida a Okafor desde el 13/09/2074 en adelante es una falsificación."
+    },
+    {
+      "year": 2079,
+      "name": "Decreto de Clausura de Museos y Archivo Único (03/04/2079)",
+      "code_prefix": "MH-AA-NNNN / AU-AA-NNNN",
+      "signatories": "Ministerio de Armonía (Clara Lindqvist) y Prefectura de Zonas Claras",
+      "summary": "Centralizó los archivos locales en el Archivo Único y creó el prefijo institucional AU-. Ningún documento emitido antes de 2079 puede citar este decreto ni llevar código AU-."
+    },
+    {
+      "year": 2086,
+      "name": "Edicto de Pacificación Periférica (17/11/2086)",
+      "code_prefix": "MH-86-NNNN",
+      "signatories": "Jefatura de Seguridad de Módulos y Consorcio Boreal",
+      "summary": "Emitido durante la Rebelión de los Filtros en el Sector 4. Prohibió volantes obreros y validó intervenciones de custodia en plantas periféricas."
     }
   ],
   "verification": [
@@ -84,24 +140,24 @@
       "text": "Todo documento emitido hasta el 31/12/2067 debe llevar sello territorial de Tres Barras (≡ ≡ ≡). A partir de 2068 es obligatorio el emblema de los Cinco Anillos (○○○○○). Un sello de Cinco Anillos en un papel fechado antes de 2068 delata una falsificación."
     },
     {
-      "title": "2. Lema Institucional",
-      "text": "El lema «Una Sola Raza, Un Solo Destino» nació con el Pacto de Ginebra-Sur en 2068. Su aparición en actas fechadas entre 2042 y 2067 es un anacronismo comprobable."
+      "title": "2. Lema Institucional y Tratados",
+      "text": "El lema «Una Sola Raza, Un Solo Destino» nació con el Pacto de Ginebra-Sur en 2068. Cotejá además en la pestaña Tratados y Códigos si el acuerdo citado estaba vigente y si sus cláusulas coinciden con el texto del documento."
     },
     {
-      "title": "3. Códigos de Papel y Serie",
-      "text": "Los archivos regionales previos a 2068 usan el prefijo REG-AA-NNNN (ej. REG-63-0412). Los documentos de la Mancomunidad Humana desde 2068 usan el prefijo MH-AA-NNNN (ej. MH-74-0909)."
+      "title": "3. Prefijos y Códigos de Serie",
+      "text": "Hasta 2067 rigen prefijos regionales (REG-AA-NNNN / JHA-AA-NNNN). Desde 2068 rige MH-AA-NNNN. El prefijo AU- (Archivo Único) nació recién el 03/04/2079: su aparición en papeles anteriores a 2079 prueba falsificación."
     },
     {
-      "title": "4. Formato Estricto de Fechas y Defunciones",
-      "text": "Las fechas oficiales respetan el formato DD/MM/AAAA. Verificá siempre en la cronología si las personas que firman o figuran presentes seguían con vida en la fecha declarada (por ejemplo, la Dra. Amara Okafor falleció en 2074)."
+      "title": "4. Fechas, Defunciones y Reverso",
+      "text": "Las fechas oficiales respetan el formato DD/MM/AAAA. Verificá en la cronología y en las fichas si las personas que firman o figuran presentes seguían con vida (Okafor murió el 12/09/2074; Castro el 19/11/2086). Volteá siempre fotografías y fojas para leer el reverso."
     },
     {
       "title": "5. Rastros de Inteligencia Artificial",
-      "text": "Desde el Tratado de Desconexión Total de 2062 no existe ninguna IA operativa. Todo documento fechado en 2063 o posterior que mencione consultas, peritajes o predicciones de una IA activa es falso."
+      "text": "Desde el Tratado de Desconexión Total (21/10/2062) no existe ninguna IA operativa. Todo documento fechado desde 2063 en adelante que mencione consultas, peritajes o predicciones de una IA activa es falso."
     },
     {
-      "title": "6. Cruce de Personajes Interconectados",
-      "text": "Ningún papel debe leerse aislado. Contrastá los hechos, cargos y lealtades registrados en tu Libreta de Apuntes y en la base de figuras históricas: una falsificación perfecta en sellos y fechas puede caer cuando contradice el testimonio previo de otro testigo."
+      "title": "6. Cruce de Personajes y Expedientes Previos",
+      "text": "Ningún papel debe leerse aislado. Contrastá hechos, cargos y declaraciones contra tu Libreta de Apuntes y las carpetas ya revisadas en semanas anteriores: una falsificación impecable en sellos y fechas cae cuando contradice un testimonio previo verificado."
     }
   ],
   "official_seals": [
@@ -109,19 +165,19 @@
       "era": "Pre-Pacto (Cuencas y Repúblicas Regionales)",
       "symbol": "≡ ≡ ≡",
       "name": "Sello Territorial de Tres Barras",
-      "valid_years": "Hasta 2067"
+      "valid_years": "Hasta 31/12/2067"
     },
     {
       "era": "Mancomunidad Humana (Pacto de Ginebra-Sur)",
       "symbol": "○○○○○",
       "name": "Cinco Anillos Entrelazados",
-      "valid_years": "2068 – 2094"
+      "valid_years": "01/01/2068 – 2094"
     },
     {
       "era": "Uso Interno · Archivo Único (Subsuelo B)",
       "symbol": "≡/○",
       "name": "Contramarca de Custodia y Reserva",
-      "valid_years": "2079 – 2094"
+      "valid_years": "03/04/2079 – 2094"
     }
   ]
 }
