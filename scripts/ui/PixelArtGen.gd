@@ -1,381 +1,341 @@
 class_name PixelArtGen
 extends RefCounted
-## Procedural medium-resolution shaded pixel-art generator (MIT).
-## Generates crisp, dithered, warm-lamp-lit ImageTextures for Proyecto Archivo:
-## - Title screen basement banner
-## - Subsuelo B delivery counter & shaded visitor portraits (chute, supervisor, elite, resistance)
-## - Torn sepia photograph for w1_c03_foto_cuenca
-## - Tileable walnut wooden desk surface
-## - Bureaucratic ink seals
+## 100% Endesga 32 pixel-art asset loader & procedural fallback generator (MIT).
+## Enforces binary alpha (0 or 255), zero #000000 pure black, top-left lighting,
+## and 4x4 ordered Bayer dithering for 480x270 integer-scaled pixel perfection.
+
+const T = preload("res://scripts/ui/UITheme.gd")
 
 static var _cache: Dictionary = {}
+
+const BAYER_4X4: Array[int] = [
+	0, 8, 2, 10,
+	12, 4, 14, 6,
+	3, 11, 1, 9,
+	15, 7, 13, 5,
+]
 
 
 static func clear_cache() -> void:
 	_cache.clear()
 
-# Ordered 4x4 Bayer dithering matrix normalized to [0..1)
-const BAYER_4X4: Array[int] = [
-	0, 8, 2, 10,
-	12, 4, 14, 6,
-	3, 11, 1, 9,
-	15, 7, 13, 5
-]
 
+static func load_sprite_from_paths(paths: Array) -> Texture2D:
+	for raw_p in paths:
+		var p: String = str(raw_p)
+		if p.is_empty():
+			continue
+		var cache_key: String = "disk_" + p
+		if _cache.has(cache_key):
+			return _cache[cache_key] as Texture2D
+
+		if ResourceLoader.exists(p):
+			var res: Resource = ResourceLoader.load(p)
+			if res is Texture2D:
+				_cache[cache_key] = res
+				return res as Texture2D
+
+		if FileAccess.file_exists(p):
+			var abs_path: String = ProjectSettings.globalize_path(p)
+			var img: Image = Image.load_from_file(abs_path)
+			if img != null and not img.is_empty():
+				var tex: ImageTexture = ImageTexture.create_from_image(img)
+				_cache[cache_key] = tex
+				return tex
+	return null
+
+
+# ==============================================================================
+# 1. TITLE SCREEN BANNER (240x88, 100% Endesga 32)
+# ==============================================================================
 
 static func create_title_banner() -> ImageTexture:
 	if _cache.has("title_banner"):
 		return _cache["title_banner"] as ImageTexture
 
 	var w: int = 240
-	var h: int = 104
+	var h: int = 88
 	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var lamp_pos: Vector2 = Vector2(120.0, 12.0)
 
-	var lamp_pos: Vector2 = Vector2(120.0, 14.0)
-
-	# 1. Damp underground brick wall with overhead tungsten cone & Bayer dithering
+	# Damp concrete brick wall with ordered Bayer tungsten light cone
 	for y in range(h):
 		for x in range(w):
-			var brick_row: int = y / 6
-			var brick_offset: int = (brick_row % 2) * 7
-			var bx: int = (x + brick_offset) % 14
+			var row: int = y / 6
+			var off: int = (row % 2) * 7
+			var bx: int = (x + off) % 14
 			var by: int = y % 6
-			var is_mortar: bool = (bx == 0 or by == 0)
+			var d: float = Vector2(float(x), float(y)).distance_to(lamp_pos) / 110.0
+			var b: float = _bayer(x, y)
+			var lit_score: float = (1.0 - d) + (b - 0.5) * 0.22
 
-			var h_val: float = _hash(x / 14 + brick_row * 31, brick_row * 17)
-			var base: Color = Color(0.11, 0.12, 0.115)
-			if is_mortar:
-				base = Color(0.06, 0.065, 0.062)
+			var col: Color = T.ABYSSAL_INK
+			if bx == 0 or by == 0:
+				col = T.ABYSSAL_INK if lit_score < 0.55 else T.MIDNIGHT_SLATE
 			else:
-				var tone_var: float = (h_val - 0.5) * 0.045
-				base = Color(0.14 + tone_var, 0.145 + tone_var, 0.135 + tone_var)
-				# Subtle top bevel & bottom shadow on each brick
-				if by == 1:
-					base = base.lightened(0.08)
-				elif by == 5:
-					base = base.darkened(0.14)
+				if lit_score > 0.72:
+					col = T.GUNMETAL_MID if by == 1 else T.CABINET_INDIGO
+				elif lit_score > 0.42:
+					col = T.CABINET_INDIGO if by == 1 else T.MIDNIGHT_SLATE
+				elif lit_score > 0.22:
+					col = T.SUBSUELO_TEAL if ((x / 14 + row) % 3 == 0) else T.MIDNIGHT_SLATE
+				else:
+					col = T.ABYSSAL_INK
+			img.set_pixel(x, y, col)
 
-			# Damp vertical water stain streaks on left/right walls
-			var damp: float = sin(float(x) * 0.11) * cos(float(y) * 0.05)
-			if damp > 0.55 and y > 18:
-				base = base.darkened(0.18)
+	# Barred rain vents (left & right)
+	_draw_rain_vent(img, 14, 8, 42, 18)
+	_draw_rain_vent(img, 184, 8, 42, 18)
 
-			var lit: Color = _apply_lamp_light(base, Vector2(float(x), float(y)), lamp_pos, 118.0, x, y)
-			img.set_pixel(x, y, lit)
-
-	# 2. High barred basement rain vent (top-left & top-right)
-	_draw_rain_vent(img, 14, 10, 44, 22)
-	_draw_rain_vent(img, 182, 10, 44, 22)
-
-	# 3. Concrete wall emblem: Cinco Anillos (○○○○○) etched behind desk
-	var ring_col: Color = Color(0.32, 0.29, 0.23, 0.85)
-	var ring_shadow: Color = Color(0.08, 0.08, 0.07, 0.9)
+	# Etched Cinco Anillos emblem on back wall
 	for r_idx in range(5):
-		var cx: int = 88 + r_idx * 16
-		var cy: int = 34 + (r_idx % 2) * 5
-		_draw_circle_outline(img, cx + 1, cy + 1, 7, ring_shadow)
-		_draw_circle_outline(img, cx, cy, 7, ring_col)
+		var cx: int = 92 + r_idx * 14
+		var cy: int = 30 + (r_idx % 2) * 4
+		_draw_circle_outline(img, cx + 1, cy + 1, 6, T.ABYSSAL_INK)
+		_draw_circle_outline(img, cx, cy, 6, T.GUNMETAL_MID)
 
-	# 4. Left & right riveted metal filing cabinets with beveled drawers
-	_draw_filing_cabinet(img, 8, 36, 46, 68, lamp_pos)
-	_draw_filing_cabinet(img, 186, 36, 46, 68, lamp_pos)
+	# Metal filing cabinets on left & right
+	_draw_filing_cabinet(img, 8, 30, 44, 58)
+	_draw_filing_cabinet(img, 188, 30, 44, 58)
 
-	# 5. Hanging industrial lamp cage & warm glowing filament
-	_fill_rect(img, 119, 0, 2, 10, Color(0.18, 0.18, 0.17))
-	_fill_rect(img, 112, 10, 16, 4, Color(0.24, 0.22, 0.19))
-	_fill_rect(img, 114, 9, 12, 1, Color(0.42, 0.38, 0.30))
-	_fill_rect(img, 116, 14, 8, 4, Color(1.0, 0.92, 0.68))
-	_fill_rect(img, 118, 15, 4, 2, Color(1.0, 0.98, 0.90))
+	# Overhead hanging lamp
+	_fill_rect(img, 119, 0, 2, 8, T.GUNMETAL_MID)
+	_fill_rect(img, 110, 8, 20, 4, T.PINE_SHADOW)
+	_fill_rect(img, 112, 7, 16, 1, T.EXHIBIT_GREEN)
+	_fill_rect(img, 115, 12, 10, 3, T.TUNGSTEN_AMBER)
+	_fill_rect(img, 117, 12, 6, 2, T.LAMP_HIGHLIGHT)
 
-	# 6. Archivist silhouette & shoulders seated behind wooden desk
-	_draw_ellipse(img, 120, 56, 10, 12, Color(0.07, 0.07, 0.065), lamp_pos, true)
-	# Warm rim light along top of head & shoulders
-	_draw_ellipse(img, 120, 74, 24, 14, Color(0.09, 0.095, 0.09), lamp_pos, true)
-	# Rim highlight on top of head
-	for rx in range(113, 128):
-		_blend_pixel(img, rx, 45, Color(0.86, 0.68, 0.36, 0.65))
-	for rx in range(100, 140):
-		var dy: int = int(abs(float(rx - 120)) * 0.25)
-		_blend_pixel(img, rx, 62 + dy, Color(0.76, 0.58, 0.30, 0.50))
+	# Archivist silhouette seated at wooden desk
+	_draw_filled_ellipse(img, 120, 49, 9, 10, T.ABYSSAL_INK)
+	_draw_filled_ellipse(img, 120, 65, 22, 12, T.ABYSSAL_INK)
+	for rx in range(113, 127):
+		_put(img, rx, 39, T.TUNGSTEN_AMBER)
+	for rx in range(101, 139):
+		var dy: int = int(absf(float(rx - 120)) * 0.22)
+		_put(img, rx, 54 + dy, T.OCHRE_SAND if rx < 120 else T.WALNUT_MID)
 
-	# 7. Foreground oak archive desk with stacks of folders & glowing lamp pool
-	for y in range(74, h):
+	# Wooden archive desk foreground
+	for y in range(64, h):
 		for x in range(44, 196):
-			var grain: float = _hash(x / 3, y) * 0.06
-			var wood: Color = Color(0.22 + grain, 0.15 + grain * 0.6, 0.10 + grain * 0.4)
-			if y == 74:
-				wood = wood.lightened(0.32)
-			elif y == 75:
-				wood = wood.lightened(0.15)
-			elif y > 82:
-				wood = wood.darkened(0.24)
-			var lit_w: Color = _apply_lamp_light(wood, Vector2(float(x), float(y)), lamp_pos, 110.0, x, y)
-			img.set_pixel(x, y, lit_w)
+			var d: float = absf(float(x - 120)) / 78.0
+			var b: float = _bayer(x, y)
+			var col: Color = T.PLUM_UMBER
+			if y == 64:
+				col = T.OCHRE_SAND if d < 0.55 else T.WALNUT_MID
+			elif y == 65:
+				col = T.WALNUT_MID if d < 0.65 else T.MAHOGANY_SHADOW
+			elif y < 74:
+				col = T.WALNUT_MID if (d + b * 0.35 < 0.65) else T.MAHOGANY_SHADOW
+			else:
+				col = T.MAHOGANY_SHADOW if (d + b * 0.3 < 0.55) else T.PLUM_UMBER
+			img.set_pixel(x, y, col)
 
-	# Archival paper stack & rubber stamps on desk
-	_draw_shaded_box(img, 62, 66, 24, 10, Color(0.76, 0.71, 0.59), lamp_pos)
-	_draw_shaded_box(img, 152, 64, 26, 12, Color(0.68, 0.63, 0.52), lamp_pos)
-	# Open parchment sheet under lamp light
-	_draw_shaded_box(img, 106, 77, 28, 13, Color(0.92, 0.87, 0.74), lamp_pos)
-	# Tiny red & green stamp handles
-	_fill_rect(img, 94, 76, 5, 6, Color(0.18, 0.48, 0.26))
-	_fill_rect(img, 141, 76, 5, 6, Color(0.62, 0.18, 0.17))
+	# Stacks of folders, lit archival sheet, green & red stamps
+	_draw_box_bevel(img, 60, 57, 24, 9, T.CARDBOARD_TAUPE, T.ARCHIVAL_PAPER, T.PLUM_UMBER)
+	_draw_box_bevel(img, 154, 56, 26, 10, T.CARDBOARD_TAUPE, T.OCHRE_SAND, T.PLUM_UMBER)
+	_draw_box_bevel(img, 105, 67, 30, 12, T.ARCHIVAL_PAPER, T.SPECULAR_WHITE, T.MAHOGANY_SHADOW)
+	_fill_rect(img, 93, 66, 5, 6, T.EXHIBIT_GREEN)
+	_fill_rect(img, 94, 64, 3, 2, T.WALNUT_MID)
+	_fill_rect(img, 141, 66, 5, 6, T.DESTROY_VERMILION)
+	_fill_rect(img, 142, 64, 3, 2, T.WALNUT_MID)
 
-	# Subtle dark border frame
-	_draw_rect_outline(img, 0, 0, w, h, Color(0.03, 0.032, 0.03))
-
+	_draw_rect_outline(img, 0, 0, w, h, T.ABYSSAL_INK)
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
 	_cache["title_banner"] = tex
 	return tex
 
 
-static func create_booth_scene(visitor_type: String) -> ImageTexture:
-	var key: String = "booth_" + visitor_type.to_lower().strip_edges()
-	if _cache.has(key):
-		return _cache[key] as ImageTexture
+# ==============================================================================
+# 2. SHADED VISITOR PORTRAITS (64x56, 100% Endesga 32)
+# ==============================================================================
 
-	var w: int = 176
-	var h: int = 92
-	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var lamp_pos: Vector2 = Vector2(92.0, 10.0)
+static func create_visitor_portrait(visitor_type: String, speaker: String = "") -> Texture2D:
+	var vtype: String = visitor_type.to_lower().strip_edges()
+	var sp_low: String = speaker.to_lower()
+	var sub_key: String = vtype
+	if vtype == "supervisor" and sp_low.contains("koss"):
+		sub_key = "koss"
 
-	# 1. Basement delivery room brick & concrete background
-	for y in range(h):
-		for x in range(w):
-			var row: int = y / 6
-			var off: int = (row % 2) * 6
-			var bx: int = (x + off) % 12
-			var by: int = y % 6
-			var col: Color
-			if y < 66:
-				if bx == 0 or by == 0:
-					col = Color(0.07, 0.075, 0.072)
-				else:
-					var n: float = (_hash(x / 12 + row * 19, row * 7) - 0.5) * 0.04
-					col = Color(0.145 + n, 0.152 + n, 0.142 + n)
-					if by == 1:
-						col = col.lightened(0.07)
-					elif by == 5:
-						col = col.darkened(0.12)
-			else:
-				# Metal counter apron & shadow below counter
-				col = Color(0.10, 0.105, 0.10)
-			img.set_pixel(x, y, _apply_lamp_light(col, Vector2(float(x), float(y)), lamp_pos, 96.0, x, y))
-
-	# 2. Barred basement vent with rain streaks on upper right
-	_draw_rain_vent(img, 126, 8, 40, 20)
-
-	# 3. Brass pneumatic dispatch tube on left wall
-	for y in range(0, 64):
-		for x in range(10, 26):
-			var cyl: float = 1.0 - abs(float(x - 17)) / 9.0
-			var brass: Color = Color(0.24 + cyl * 0.22, 0.21 + cyl * 0.18, 0.14 + cyl * 0.10)
-			if x == 10 or x == 25:
-				brass = Color(0.06, 0.06, 0.05)
-			elif y % 16 == 0:
-				brass = brass.darkened(0.30)
-			elif y % 16 == 1:
-				brass = brass.lightened(0.18)
-			img.set_pixel(x, y, _apply_lamp_light(brass, Vector2(float(x), float(y)), lamp_pos, 96.0, x, y))
-
-	# 4. Hanging lamp fixture at top center
-	_fill_rect(img, 91, 0, 2, 7, Color(0.16, 0.16, 0.15))
-	_fill_rect(img, 84, 7, 16, 3, Color(0.26, 0.24, 0.20))
-	_fill_rect(img, 88, 10, 8, 3, Color(1.0, 0.90, 0.62))
-
-	# 5. Distinct shaded character or archive crate subject!
-	match visitor_type.to_lower().strip_edges():
+	# Check disk sprites from SPRITE_MANIFEST.md first
+	var disk_candidates: Array[String] = []
+	match sub_key:
 		"supervisor":
-			_draw_portrait_supervisor(img, 88, 44, lamp_pos)
+			disk_candidates = ["res://assets/sprites/portraits/visitor_lindqvist.png"]
+		"koss":
+			disk_candidates = [
+				"res://assets/sprites/portraits/visitor_koss.png",
+				"res://assets/sprites/portraits/visitor_lindqvist.png",
+			]
 		"elite":
-			_draw_portrait_elite(img, 88, 44, lamp_pos)
+			disk_candidates = ["res://assets/sprites/portraits/visitor_elite.png"]
 		"resistance":
-			_draw_portrait_resistance(img, 88, 44, lamp_pos)
+			disk_candidates = ["res://assets/sprites/portraits/visitor_navarro.png"]
 		_:
-			_draw_subject_chute_crate(img, 88, 52, lamp_pos)
+			disk_candidates = ["res://assets/sprites/portraits/visitor_chute.png"]
 
-	# 6. Heavy concrete/steel delivery counter across bottom (y = 68..91)
-	for y in range(68, h):
-		for x in range(w):
-			var c_col: Color = Color(0.19, 0.20, 0.19)
-			if y == 68:
-				c_col = Color(0.46, 0.43, 0.35) # lit metal lip
-			elif y == 69:
-				c_col = Color(0.30, 0.29, 0.25)
-			elif y >= 76:
-				c_col = Color(0.11, 0.115, 0.11)
-				if y == 76:
-					c_col = Color(0.05, 0.055, 0.05) # hard drop shadow under lip
-			var grain: float = (_hash(x, y) - 0.5) * 0.025
-			c_col = Color(c_col.r + grain, c_col.g + grain, c_col.b + grain)
-			img.set_pixel(x, y, _apply_lamp_light(c_col, Vector2(float(x), float(y)), lamp_pos, 105.0, x, y))
+	var disk_tex: Texture2D = load_sprite_from_paths(disk_candidates)
+	if disk_tex != null:
+		return disk_tex
 
-	# Small service window frame border
-	_draw_rect_outline(img, 0, 0, w, h, Color(0.03, 0.032, 0.03))
-	_draw_rect_outline(img, 1, 1, w - 2, h - 2, Color(0.24, 0.24, 0.21))
-
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_cache[key] = tex
-	return tex
-
-
-static func create_photo_cuenca() -> ImageTexture:
-	if _cache.has("photo_cuenca"):
-		return _cache["photo_cuenca"] as ImageTexture
-
-	var w: int = 164
-	var h: int = 86
-	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0.0, 0.0, 0.0, 0.0))
-
-	# Torn edge profile along left side (jagged paper tear)
-	var tear_x: PackedInt32Array = PackedInt32Array()
-	tear_x.resize(h)
-	for y in range(h):
-		var jag: int = 6 + int(sin(float(y) * 0.34) * 4.0) + int(_hash(y, 13) * 6.0)
-		if y > 54:
-			jag += int(float(y - 54) * 0.45) # larger torn lower-left corner
-		tear_x[y] = clampi(jag, 3, 28)
-
-	# 1. Vintage sepia photo surface with silver-halide sky & water dam
-	for y in range(h):
-		var left_edge: int = tear_x[y]
-		for x in range(left_edge, w):
-			var is_border: bool = (y < 4 or y >= h - 4 or x >= w - 4 or x < left_edge + 2)
-			var col: Color
-			if is_border:
-				# Cream vintage bromide edge (rougher along torn edge)
-				var paper_v: float = (_hash(x, y) - 0.5) * 0.05
-				col = Color(0.84 + paper_v, 0.78 + paper_v, 0.66 + paper_v)
-				if x == left_edge:
-					col = Color(0.92, 0.88, 0.78) # fibrous white paper tear
-			else:
-				var grain: float = (_hash(x, y) - 0.5) * 0.07
-				var bayer: float = _bayer(x, y) * 0.04
-				if y < 32:
-					# Overcast sepia sky
-					var sky_t: float = float(y) / 32.0
-					col = Color(0.68 - sky_t * 0.14 + grain, 0.60 - sky_t * 0.13 + grain, 0.47 - sky_t * 0.10 + grain)
-				elif y < 56:
-					# Concrete hydroelectric dam & sluice gates
-					var sluice: bool = ((x % 18) >= 6 and (x % 18) <= 13 and y > 38)
-					if sluice:
-						col = Color(0.24 + grain, 0.20 + grain, 0.16 + grain)
-						# White foam falling water
-						if ((x + y) % 3 == 0) and y > 44:
-							col = Color(0.72, 0.66, 0.54)
-					else:
-						col = Color(0.46 + bayer + grain, 0.40 + bayer + grain, 0.31 + grain)
-						if y == 32 or y == 33:
-							col = col.lightened(0.12)
-				else:
-					# Wet concrete plaza / foreground terrace
-					var floor_t: float = float(y - 56) / 30.0
-					col = Color(0.36 - floor_t * 0.10 + grain, 0.30 - floor_t * 0.09 + grain, 0.23 - floor_t * 0.07 + grain)
-			img.set_pixel(x, y, col)
-
-	# 2. Five-ring celebratory banner strung across top-right of dam
-	_fill_rect(img, 76, 14, 72, 12, Color(0.78, 0.72, 0.60))
-	_draw_rect_outline(img, 76, 14, 72, 12, Color(0.32, 0.27, 0.20))
-	for r in range(5):
-		_draw_circle_outline(img, 88 + r * 12, 20, 3, Color(0.24, 0.19, 0.14))
-
-	# 3. Left margin behind wire fence (masked peripheral workers & officer visor!)
-	# Chain-link wire fence posts on left-mid
-	for fy in range(34, 78):
-		if fy % 2 == 0:
-			for fx in range(18, 62, 4):
-				if fx > tear_x[fy] + 2:
-					_blend_pixel(img, fx + (fy % 4) / 2, fy, Color(0.18, 0.14, 0.10, 0.75))
-	# Three silhouetted masked workers behind fence
-	for w_idx in range(3):
-		var wx: int = 28 + w_idx * 12
-		var wy: int = 56 + (w_idx % 2) * 2
-		if wx > tear_x[wy] + 4:
-			_draw_ellipse(img, wx, wy - 7, 3, 4, Color(0.26, 0.21, 0.16), Vector2(110.0, 20.0), false)
-			# Respirator mask across lower face
-			_fill_rect(img, wx - 2, wy - 6, 5, 2, Color(0.68, 0.62, 0.50))
-			_draw_ellipse(img, wx, wy + 5, 5, 9, Color(0.20, 0.16, 0.12), Vector2(110.0, 20.0), false)
-
-	# Officer in peaked Guardia cap (Cnel. Solís) standing near fence
-	_fill_rect(img, 61, 40, 10, 3, Color(0.16, 0.13, 0.10)) # visor cap
-	_draw_ellipse(img, 66, 46, 4, 4, Color(0.56, 0.48, 0.37), Vector2(110.0, 20.0), false)
-	_fill_rect(img, 60, 51, 13, 24, Color(0.22, 0.18, 0.14))
-	_fill_rect(img, 62, 54, 9, 2, Color(0.66, 0.58, 0.44)) # medal ribbon
-
-	# 4. Foreground right: two white-suited Zonas Claras officials toasting with crystal water glasses
-	var officials_x: Array[int] = [102, 132]
-	for ox in officials_x:
-		# Head & dark combed hair
-		_draw_ellipse(img, ox, 44, 5, 6, Color(0.66, 0.58, 0.46), Vector2(120.0, 16.0), false)
-		_fill_rect(img, ox - 5, 38, 10, 3, Color(0.24, 0.19, 0.14))
-		# Crisp white patrician suit with lapel shading
-		_draw_ellipse(img, ox, 66, 12, 16, Color(0.84, 0.79, 0.68), Vector2(120.0, 16.0), false)
-		_fill_rect(img, ox - 2, 52, 4, 14, Color(0.30, 0.25, 0.19)) # dark tie
-		_fill_rect(img, ox - 10, 58, 4, 18, Color(0.70, 0.64, 0.53)) # coat shadow
-
-	# Raised crystal water glasses clinking between them
-	_fill_rect(img, 114, 51, 3, 6, Color(0.94, 0.90, 0.80))
-	_fill_rect(img, 118, 50, 3, 6, Color(0.94, 0.90, 0.80))
-	img.set_pixel(116, 49, Color(1.0, 0.96, 0.86)) # sparkle glint
-
-	# 5. Subtle sepia corner vignette & crease line
-	for y in range(h):
-		for x in range(tear_x[y], w):
-			var c: Color = img.get_pixel(x, y)
-			if c.a < 0.1:
-				continue
-			# Diagonal vintage crease
-			if abs((x - 90) + (y - 30)) <= 1:
-				c = c.lightened(0.08)
-			var dx: float = (float(x) / float(w) - 0.5) * 2.0
-			var dy: float = (float(y) / float(h) - 0.5) * 2.0
-			var vig: float = clampf((dx * dx + dy * dy) * 0.22, 0.0, 0.35)
-			img.set_pixel(x, y, c.darkened(vig))
-
-	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_cache["photo_cuenca"] = tex
-	return tex
-
-
-static func create_wood_desk_texture() -> ImageTexture:
-	if _cache.has("wood_desk"):
-		return _cache["wood_desk"] as ImageTexture
+	var cache_key: String = "portrait_" + sub_key
+	if _cache.has(cache_key):
+		return _cache[cache_key] as ImageTexture
 
 	var w: int = 64
-	var h: int = 64
+	var h: int = 56
 	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
 
+	# Damp steel hatch backdrop with top-left light gradient (Bayer 4x4)
 	for y in range(h):
-		var plank_y: int = y % 16
-		var plank_id: int = y / 16
-		var plank_shift: float = (_hash(plank_id, 91) - 0.5) * 0.03
 		for x in range(w):
-			var wave: float = sin(float(x) * 0.14 + float(plank_id) * 2.1 + sin(float(y) * 0.35) * 0.8)
-			var grain: float = wave * 0.022 + (_hash(x / 2, y) - 0.5) * 0.018
-			var r: float = 0.175 + plank_shift + grain
-			var g: float = 0.125 + plank_shift * 0.7 + grain * 0.75
-			var b: float = 0.088 + plank_shift * 0.5 + grain * 0.55
-
-			var col: Color = Color(r, g, b)
-			# Plank groove & warm beveled top edge
-			if plank_y == 0:
-				col = col.darkened(0.45)
-			elif plank_y == 1:
-				col = col.lightened(0.10)
-			elif plank_y == 15:
-				col = col.darkened(0.20)
-
-			# Subtle vertical board join staggered per plank
-			var join_x: int = (plank_id * 23 + 11) % w
-			if x == join_x:
-				col = col.darkened(0.32)
-
+			var t_val: float = (float(x) / float(w) * 0.45 + float(y) / float(h) * 0.55)
+			var b: float = _bayer(x, y)
+			var col: Color = T.MIDNIGHT_SLATE
+			if y >= 46:
+				col = T.GUNMETAL_MID if y == 46 else T.ABYSSAL_INK
+			elif t_val + (b - 0.5) * 0.25 < 0.38:
+				col = T.CABINET_INDIGO
+			elif t_val + (b - 0.5) * 0.25 < 0.72:
+				col = T.MIDNIGHT_SLATE
+			else:
+				col = T.ABYSSAL_INK
 			img.set_pixel(x, y, col)
 
+	match sub_key:
+		"supervisor":
+			_paint_portrait_lindqvist(img, 32, 28)
+		"koss":
+			_paint_portrait_koss(img, 32, 28)
+		"elite":
+			_paint_portrait_elite(img, 32, 28)
+		"resistance":
+			_paint_portrait_navarro(img, 32, 28)
+		_:
+			_paint_portrait_chute(img, 32, 30)
+
+	# Hatch inner frame
+	_draw_rect_outline(img, 0, 0, w, h, T.ABYSSAL_INK)
+	_draw_rect_outline(img, 1, 1, w - 2, h - 2, T.GUNMETAL_MID)
+
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
-	_cache["wood_desk"] = tex
+	_cache[cache_key] = tex
 	return tex
+
+
+static func _paint_portrait_chute(img: Image, cx: int, cy: int) -> void:
+	# Brass pneumatic tube chute dropping damp archive box
+	for y in range(2, 24):
+		for x in range(cx - 10, cx + 10):
+			var c: Color = T.WALNUT_MID
+			if x == cx - 10 or x == cx + 9:
+				c = T.PLUM_UMBER
+			elif x < cx - 3:
+				c = T.OCHRE_SAND
+			elif x > cx + 3:
+				c = T.MAHOGANY_SHADOW
+			_put(img, x, y, c)
+	_fill_rect(img, cx - 12, 22, 24, 3, T.STEEL_LIGHT)
+	_fill_rect(img, cx - 12, 25, 24, 2, T.ABYSSAL_INK)
+
+	# Archive crate on counter with folders poking out
+	_draw_box_bevel(img, cx - 18, cy + 2, 36, 15, T.CARDBOARD_TAUPE, T.OCHRE_SAND, T.PLUM_UMBER)
+	_draw_box_bevel(img, cx - 19, cy - 2, 38, 5, T.WALNUT_MID, T.ARCHIVAL_PAPER, T.PLUM_UMBER)
+	_fill_rect(img, cx - 12, cy - 8, 12, 6, T.ARCHIVAL_PAPER)
+	_fill_rect(img, cx + 1, cy - 6, 10, 4, T.AGED_PARCHMENT_MID)
+	_fill_rect(img, cx + 3, cy - 5, 5, 2, T.DESTROY_VERMILION)
+	_fill_rect(img, cx - 8, cy + 6, 16, 6, T.ARCHIVAL_PAPER)
+	_fill_rect(img, cx - 6, cy + 8, 12, 2, T.PLUM_UMBER)
+
+
+static func _paint_portrait_lindqvist(img: Image, cx: int, cy: int) -> void:
+	# Comisaria Clara Lindqvist: platinum bun, dark slate high collar, stern glasses
+	_draw_filled_ellipse(img, cx, cy - 17, 6, 4, T.COLD_SILVER)
+	_draw_shaded_ellipse(img, cx, cy + 14, 18, 13, T.CABINET_INDIGO, T.GUNMETAL_MID, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 6, cy + 1, 12, 6, T.MIDNIGHT_SLATE)
+	_fill_rect(img, cx - 7, cy + 2, 2, 12, T.STEEL_LIGHT)
+	_fill_rect(img, cx + 5, cy + 2, 2, 12, T.GUNMETAL_MID)
+	_fill_rect(img, cx + 7, cy + 9, 5, 2, T.COLD_SILVER) # 5-ring pin
+	# Neck & face
+	_fill_rect(img, cx - 3, cy - 2, 6, 4, T.OCHRE_SAND)
+	_draw_shaded_ellipse(img, cx, cy - 9, 7, 9, T.AGED_PARCHMENT_MID, T.ARCHIVAL_PAPER, T.CARDBOARD_TAUPE)
+	# Platinum hair
+	_draw_shaded_ellipse(img, cx, cy - 15, 8, 4, T.COLD_SILVER, T.SPECULAR_WHITE, T.STEEL_LIGHT)
+	_fill_rect(img, cx - 7, cy - 14, 2, 7, T.STEEL_LIGHT)
+	_fill_rect(img, cx + 5, cy - 14, 2, 7, T.GUNMETAL_MID)
+	# Fine rectangular glasses & stern expression
+	_draw_rect_outline(img, cx - 6, cy - 11, 5, 3, T.ABYSSAL_INK)
+	_draw_rect_outline(img, cx + 1, cy - 11, 5, 3, T.ABYSSAL_INK)
+	_put(img, cx - 5, cy - 10, T.GLASS_CYAN)
+	_put(img, cx + 2, cy - 10, T.GLASS_CYAN)
+	_put(img, cx - 3, cy - 10, T.RESERVE_NAVY)
+	_put(img, cx + 4, cy - 10, T.RESERVE_NAVY)
+	_fill_rect(img, cx - 2, cy - 4, 5, 1, T.MAHOGANY_SHADOW)
+
+
+static func _paint_portrait_koss(img: Image, cx: int, cy: int) -> void:
+	# Valeria Koss: propaganda rose scarf, dark bob, calculating gaze
+	_draw_filled_ellipse(img, cx, cy - 9, 10, 10, T.PLUM_UMBER)
+	_draw_shaded_ellipse(img, cx, cy + 14, 18, 13, T.BRUISED_VIOLET, T.PROPAGANDA_ROSE, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 7, cy + 1, 14, 5, T.PROPAGANDA_ROSE)
+	_fill_rect(img, cx - 5, cy + 2, 10, 2, T.CORAL_FLUSH)
+	_draw_shaded_ellipse(img, cx, cy - 9, 7, 8, T.AGED_PARCHMENT_MID, T.ARCHIVAL_PAPER, T.WALNUT_MID)
+	_fill_rect(img, cx - 8, cy - 16, 16, 4, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 8, cy - 12, 2, 9, T.ABYSSAL_INK)
+	_fill_rect(img, cx + 6, cy - 12, 2, 9, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 5, cy - 10, 2, 2, T.ABYSSAL_INK)
+	_fill_rect(img, cx + 3, cy - 10, 2, 2, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 2, cy - 4, 5, 1, T.WAX_CRIMSON)
+
+
+static func _paint_portrait_elite(img: Image, cx: int, cy: int) -> void:
+	# Emisario Vance-Keller: tailored coat, golden pin, dark glasses, crimson cravat
+	_draw_shaded_ellipse(img, cx, cy + 14, 19, 13, T.GUNMETAL_MID, T.COLD_SILVER, T.MIDNIGHT_SLATE)
+	_fill_rect(img, cx - 5, cy + 1, 10, 10, T.WAX_CRIMSON)
+	_fill_rect(img, cx - 6, cy + 1, 2, 4, T.SPECULAR_WHITE)
+	_fill_rect(img, cx + 4, cy + 1, 2, 4, T.COLD_SILVER)
+	_fill_rect(img, cx + 7, cy + 8, 4, 3, T.TUNGSTEN_AMBER) # gold 5-ring pin
+	_draw_shaded_ellipse(img, cx, cy - 9, 7, 9, T.OCHRE_SAND, T.AGED_PARCHMENT_MID, T.WALNUT_MID)
+	_draw_shaded_ellipse(img, cx, cy - 15, 8, 4, T.ABYSSAL_INK, T.MIDNIGHT_SLATE, T.ABYSSAL_INK)
+	_put(img, cx - 7, cy - 13, T.STEEL_LIGHT)
+	_put(img, cx + 6, cy - 13, T.STEEL_LIGHT)
+	_draw_rect_outline(img, cx - 6, cy - 11, 5, 3, T.ABYSSAL_INK)
+	_draw_rect_outline(img, cx + 1, cy - 11, 5, 3, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 5, cy - 10, 3, 1, T.LAMP_HIGHLIGHT)
+	_fill_rect(img, cx + 2, cy - 10, 3, 1, T.COLD_SILVER)
+	_fill_rect(img, cx - 2, cy - 4, 5, 1, T.MAHOGANY_SHADOW)
+
+
+static func _paint_portrait_navarro(img: Image, cx: int, cy: int) -> void:
+	# Lía Navarro (Memoria Viva): weathered jacket, teal anti-smog scarf, beret/windswept hair
+	_draw_filled_ellipse(img, cx, cy - 10, 10, 9, T.PLUM_UMBER)
+	_draw_shaded_ellipse(img, cx, cy + 14, 18, 13, T.MAHOGANY_SHADOW, T.WALNUT_MID, T.PLUM_UMBER)
+	# Anti-smog teal scarf
+	_draw_box_bevel(img, cx - 9, cy - 2, 18, 7, T.SUBSUELO_TEAL, T.PINE_SHADOW, T.ABYSSAL_INK)
+	_draw_shaded_ellipse(img, cx, cy - 10, 7, 8, T.OCHRE_SAND, T.AGED_PARCHMENT_MID, T.WALNUT_MID)
+	# Beret / dark windswept hair
+	_draw_shaded_ellipse(img, cx - 1, cy - 16, 9, 4, T.SUBSUELO_TEAL, T.PINE_SHADOW, T.ABYSSAL_INK)
+	_fill_rect(img, cx - 7, cy - 13, 3, 3, T.PLUM_UMBER)
+	_fill_rect(img, cx + 4, cy - 13, 3, 3, T.PLUM_UMBER)
+	_fill_rect(img, cx - 5, cy - 10, 2, 2, T.ABYSSAL_INK)
+	_fill_rect(img, cx + 3, cy - 10, 2, 2, T.ABYSSAL_INK)
+	_put(img, cx - 5, cy - 10, T.ARCHIVAL_PAPER)
+	_put(img, cx + 3, cy - 10, T.ARCHIVAL_PAPER)
+	_fill_rect(img, cx - 2, cy - 5, 5, 1, T.RUST_SIENNA)
+
+
+# ==============================================================================
+# 3. SEALS & PHOTOGRAPHS (Disk first, Endesga 32 fallback)
+# ==============================================================================
+
+static func load_seal_texture(seal_symbol: String) -> Texture2D:
+	var is_three_bars: bool = seal_symbol.contains("≡") and not seal_symbol.contains("○")
+	var disk_paths: Array[String] = ["res://assets/sprites/props/seal_mh.png"]
+	if is_three_bars:
+		disk_paths = ["res://assets/sprites/props/seal_reg.png"]
+	var disk_tex: Texture2D = load_sprite_from_paths(disk_paths)
+	if disk_tex != null:
+		return disk_tex
+	return create_seal_icon(seal_symbol)
 
 
 static func create_seal_icon(seal_symbol: String) -> ImageTexture:
@@ -383,286 +343,487 @@ static func create_seal_icon(seal_symbol: String) -> ImageTexture:
 	if _cache.has(key):
 		return _cache[key] as ImageTexture
 
-	var s: int = 38
-	var img: Image = Image.create(s, s, false, Image.FORMAT_RGBA8)
+	var w: int = 26
+	var h: int = 18
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0.0, 0.0, 0.0, 0.0))
 
-	var is_five_rings: bool = seal_symbol.contains("○") and not seal_symbol.contains("≡")
 	var is_three_bars: bool = seal_symbol.contains("≡") and not seal_symbol.contains("○")
+	var is_five_rings: bool = seal_symbol.contains("○") and not seal_symbol.contains("≡")
 
-	var ink: Color = Color(0.22, 0.28, 0.36, 0.92) # Mancomunidad slate blue ink
+	var ink: Color = T.RESERVE_NAVY
 	if is_three_bars:
-		ink = Color(0.44, 0.24, 0.16, 0.92) # Pre-2068 ochre-brown regional ink
+		ink = T.MAHOGANY_SHADOW
 	elif not is_five_rings:
-		ink = Color(0.42, 0.32, 0.14, 0.92) # Reserve amber-olive ink
-
-	# Outer stamped double ring with vintage ink roughness
-	_draw_circle_outline(img, 19, 19, 17, ink)
-	_draw_circle_outline(img, 19, 19, 14, ink)
+		ink = T.PINE_SHADOW
 
 	if is_five_rings:
-		# Cinco Anillos (○○○○○) in Olympic-like 3-over-2 archival formation
-		_draw_circle_outline(img, 12, 16, 4, ink)
-		_draw_circle_outline(img, 19, 16, 4, ink)
-		_draw_circle_outline(img, 26, 16, 4, ink)
-		_draw_circle_outline(img, 15, 22, 4, ink)
-		_draw_circle_outline(img, 23, 22, 4, ink)
+		_draw_circle_outline(img, 7, 7, 3, ink)
+		_draw_circle_outline(img, 13, 7, 3, ink)
+		_draw_circle_outline(img, 19, 7, 3, ink)
+		_draw_circle_outline(img, 10, 11, 3, ink)
+		_draw_circle_outline(img, 16, 11, 3, ink)
 	elif is_three_bars:
-		# Tres Barras territoriales (≡ ≡ ≡)
-		_fill_rect(img, 9, 12, 20, 3, ink)
-		_fill_rect(img, 9, 18, 20, 3, ink)
-		_fill_rect(img, 9, 24, 20, 3, ink)
+		_fill_rect(img, 4, 4, 18, 2, ink)
+		_fill_rect(img, 4, 8, 18, 2, ink)
+		_fill_rect(img, 4, 12, 18, 2, ink)
 	else:
-		# Contramarca de Custodia y Reserva (≡/○)
-		_fill_rect(img, 9, 14, 8, 2, ink)
-		_fill_rect(img, 9, 18, 8, 2, ink)
-		_fill_rect(img, 9, 22, 8, 2, ink)
-		_draw_circle_outline(img, 24, 19, 5, ink)
-
-	# Stamp wear: slight ink speckle dropout so it feels hand-stamped
-	for y in range(s):
-		for x in range(s):
-			var c: Color = img.get_pixel(x, y)
-			if c.a > 0.1 and _hash(x * 3, y * 5) > 0.88:
-				c.a *= 0.45
-				img.set_pixel(x, y, c)
+		_fill_rect(img, 3, 5, 8, 2, ink)
+		_fill_rect(img, 3, 9, 8, 2, ink)
+		_fill_rect(img, 3, 13, 8, 2, ink)
+		_draw_circle_outline(img, 18, 9, 4, ink)
 
 	var tex: ImageTexture = ImageTexture.create_from_image(img)
 	_cache[key] = tex
 	return tex
 
 
-# --- Shaded Character & Prop Painters ---
+static func load_case_photo(case_id: String, is_back: bool) -> Texture2D:
+	if is_back:
+		var back_tex: Texture2D = load_sprite_from_paths([
+			"res://assets/sprites/photos/photo_cuenca_back.png",
+			"res://assets/sprites/props/photo_back.png",
+		])
+		if back_tex != null:
+			return back_tex
+		return create_photo_back_fallback()
 
-static func _draw_subject_chute_crate(img: Image, cx: int, cy: int, lamp_pos: Vector2) -> void:
-	# Drop shadow on counter
-	_fill_rect(img, cx - 28, cy + 12, 58, 6, Color(0.04, 0.045, 0.042))
-	# Heavy riveted cardboard/metal archive crate with 3D top face
-	_draw_shaded_box(img, cx - 26, cy - 10, 52, 24, Color(0.36, 0.30, 0.22), lamp_pos)
-	# Top lid with brighter warm highlight
-	_draw_shaded_box(img, cx - 28, cy - 15, 56, 6, Color(0.45, 0.38, 0.28), lamp_pos)
-	# Corner steel reinforcements
-	_fill_rect(img, cx - 26, cy - 10, 4, 24, Color(0.24, 0.25, 0.24))
-	_fill_rect(img, cx + 22, cy - 10, 4, 24, Color(0.18, 0.19, 0.18))
-	# Manila dossiers & red tag sticking out of crate
-	_draw_shaded_box(img, cx - 16, cy - 23, 18, 9, Color(0.84, 0.78, 0.64), lamp_pos)
-	_draw_shaded_box(img, cx + 1, cy - 21, 15, 7, Color(0.76, 0.70, 0.56), lamp_pos)
-	_fill_rect(img, cx + 4, cy - 19, 6, 2, Color(0.66, 0.20, 0.18))
-	# Label plate on front of crate ("SUBSUELO B")
-	_fill_rect(img, cx - 12, cy - 3, 24, 9, Color(0.82, 0.78, 0.68))
-	_fill_rect(img, cx - 10, cy - 1, 20, 2, Color(0.22, 0.20, 0.18))
-	_fill_rect(img, cx - 8, cy + 3, 14, 1, Color(0.36, 0.32, 0.28))
+	if case_id.contains("rebelion") or case_id.contains("w2"):
+		var w2_tex: Texture2D = load_sprite_from_paths([
+			"res://assets/sprites/photos/photo_w2_front.png",
+		])
+		if w2_tex != null:
+			return w2_tex
+		return create_photo_rebelion_86()
 
-
-static func _draw_portrait_supervisor(img: Image, cx: int, cy: int, lamp_pos: Vector2) -> void:
-	# Comisaria Clara Lindqvist: dark-navy high-collar Ministry uniform, platinum hair bun, stern gaze, white gloves
-	# Hair bun behind head
-	_draw_ellipse(img, cx, cy - 21, 7, 5, Color(0.70, 0.68, 0.62), lamp_pos, true)
-	# Shoulders & structured dark navy uniform coat
-	_draw_ellipse(img, cx, cy + 20, 25, 19, Color(0.12, 0.15, 0.20), lamp_pos, true)
-	# Crisp high military collar & silver lapels
-	_fill_rect(img, cx - 7, cy + 1, 14, 7, Color(0.16, 0.20, 0.27))
-	_fill_rect(img, cx - 8, cy + 2, 2, 16, Color(0.24, 0.29, 0.36))
-	_fill_rect(img, cx + 6, cy + 2, 2, 16, Color(0.19, 0.23, 0.30))
-	# Silver 5-ring lapel pin on right chest
-	_fill_rect(img, cx + 9, cy + 11, 6, 3, Color(0.80, 0.82, 0.85))
-	# Pale shaded neck
-	_fill_rect(img, cx - 4, cy - 3, 8, 6, Color(0.72, 0.62, 0.54))
-	# Sculpted face with side lighting
-	_draw_ellipse(img, cx, cy - 11, 9, 11, Color(0.84, 0.75, 0.66), lamp_pos, true)
-	# Sleek platinum parted hair framing forehead
-	_draw_ellipse(img, cx, cy - 18, 10, 5, Color(0.78, 0.76, 0.70), lamp_pos, true)
-	_fill_rect(img, cx - 9, cy - 17, 3, 9, Color(0.68, 0.66, 0.60))
-	_fill_rect(img, cx + 6, cy - 17, 3, 9, Color(0.60, 0.58, 0.52))
-	# Stern eyebrows, cold grey-blue eyes, sharp nose shadow & thin mouth
-	_fill_rect(img, cx - 6, cy - 13, 4, 1, Color(0.32, 0.30, 0.28))
-	_fill_rect(img, cx + 2, cy - 13, 4, 1, Color(0.32, 0.30, 0.28))
-	_fill_rect(img, cx - 5, cy - 11, 2, 2, Color(0.20, 0.28, 0.35))
-	_fill_rect(img, cx + 3, cy - 11, 2, 2, Color(0.20, 0.28, 0.35))
-	_fill_rect(img, cx, cy - 10, 1, 4, Color(0.64, 0.54, 0.46))
-	_fill_rect(img, cx - 3, cy - 4, 6, 1, Color(0.48, 0.32, 0.30))
-	# Crisp white gloved hand resting on counter with folder
-	_draw_shaded_box(img, cx + 10, cy + 17, 14, 7, Color(0.90, 0.90, 0.88), lamp_pos)
+	var front_tex: Texture2D = load_sprite_from_paths([
+		"res://assets/sprites/photos/photo_cuenca_front.png",
+		"res://assets/sprites/props/photo_front.png",
+	])
+	if front_tex != null:
+		return front_tex
+	return create_photo_cuenca()
 
 
-static func _draw_portrait_elite(img: Image, cx: int, cy: int, lamp_pos: Vector2) -> void:
-	# Emisario de la Casa Vance-Keller: tailored pearl-grey overcoat, silk scarf, spectacles, wax-sealed bribe envelope
-	# Broad tailored pearl-grey coat
-	_draw_ellipse(img, cx, cy + 20, 27, 20, Color(0.48, 0.49, 0.50), lamp_pos, true)
-	# Dark burgundy silk cravat/scarf & crisp white shirt collar
-	_fill_rect(img, cx - 6, cy + 2, 12, 14, Color(0.36, 0.14, 0.16))
-	_fill_rect(img, cx - 7, cy + 1, 3, 5, Color(0.86, 0.86, 0.84))
-	_fill_rect(img, cx + 4, cy + 1, 3, 5, Color(0.82, 0.82, 0.80))
-	# Neck & face
-	_fill_rect(img, cx - 4, cy - 3, 8, 5, Color(0.68, 0.56, 0.47))
-	_draw_ellipse(img, cx, cy - 11, 9, 11, Color(0.80, 0.69, 0.59), lamp_pos, true)
-	# Sleek dark combed hair with silver temples
-	_draw_ellipse(img, cx, cy - 18, 10, 5, Color(0.18, 0.18, 0.19), lamp_pos, true)
-	_fill_rect(img, cx - 9, cy - 16, 2, 5, Color(0.55, 0.56, 0.58))
-	_fill_rect(img, cx + 7, cy - 16, 2, 5, Color(0.50, 0.51, 0.53))
-	# Rectangular spectacles with tungsten glint
-	_draw_rect_outline(img, cx - 7, cy - 13, 6, 4, Color(0.16, 0.16, 0.18))
-	_draw_rect_outline(img, cx + 1, cy - 13, 6, 4, Color(0.16, 0.16, 0.18))
-	_fill_rect(img, cx - 1, cy - 12, 2, 1, Color(0.16, 0.16, 0.18))
-	_fill_rect(img, cx - 6, cy - 12, 4, 2, Color(0.86, 0.84, 0.74))
-	_fill_rect(img, cx + 2, cy - 12, 4, 2, Color(0.82, 0.80, 0.70))
-	img.set_pixel(cx - 5, cy - 12, Color(1.0, 0.96, 0.86))
-	# Subtle knowing smirk
-	_fill_rect(img, cx - 3, cy - 5, 6, 1, Color(0.45, 0.32, 0.28))
-	img.set_pixel(cx + 3, cy - 6, Color(0.45, 0.32, 0.28))
-	# Cream wax-sealed bribe envelope resting on counter!
-	_draw_shaded_box(img, cx - 28, cy + 16, 22, 9, Color(0.92, 0.87, 0.74), lamp_pos)
-	_fill_rect(img, cx - 19, cy + 19, 4, 4, Color(0.68, 0.15, 0.14))
+static func create_photo_cuenca() -> ImageTexture:
+	if _cache.has("photo_cuenca"):
+		return _cache["photo_cuenca"] as ImageTexture
 
+	var w: int = 108
+	var h: int = 69
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
 
-static func _draw_portrait_resistance(img: Image, cx: int, cy: int, lamp_pos: Vector2) -> void:
-	# Lía Navarro (Memoria Viva): weathered olive-rust jacket, damp smog scarf, windswept dark hair, determined warm gaze
-	# Windswept dark hair back volume
-	_draw_ellipse(img, cx, cy - 11, 13, 13, Color(0.14, 0.11, 0.10), lamp_pos, true)
-	# Weathered olive-rust peripheral worker jacket
-	_draw_ellipse(img, cx, cy + 20, 24, 19, Color(0.32, 0.26, 0.19), lamp_pos, true)
-	# Turned-up jacket collar & patched shoulder strap
-	_fill_rect(img, cx - 13, cy + 2, 4, 10, Color(0.40, 0.31, 0.22))
-	_fill_rect(img, cx + 9, cy + 2, 4, 10, Color(0.35, 0.27, 0.19))
-	# Damp teal-grey smog respirator scarf wrapped around neck
-	_draw_shaded_box(img, cx - 10, cy - 1, 20, 8, Color(0.22, 0.34, 0.34), lamp_pos)
-	_fill_rect(img, cx - 8, cy + 2, 16, 2, Color(0.16, 0.25, 0.26))
-	# Warm olive-tan face lit by desk lamp
-	_draw_ellipse(img, cx, cy - 11, 8, 10, Color(0.76, 0.61, 0.49), lamp_pos, true)
-	# Dark windswept bangs across forehead
-	_fill_rect(img, cx - 9, cy - 20, 18, 4, Color(0.15, 0.12, 0.10))
-	_fill_rect(img, cx - 8, cy - 16, 5, 3, Color(0.15, 0.12, 0.10))
-	_fill_rect(img, cx + 4, cy - 16, 4, 2, Color(0.15, 0.12, 0.10))
-	# Expressive determined eyes & brows
-	_fill_rect(img, cx - 6, cy - 13, 4, 1, Color(0.14, 0.10, 0.08))
-	_fill_rect(img, cx + 2, cy - 13, 4, 1, Color(0.14, 0.10, 0.08))
-	_fill_rect(img, cx - 5, cy - 11, 2, 2, Color(0.12, 0.09, 0.07))
-	_fill_rect(img, cx + 3, cy - 11, 2, 2, Color(0.12, 0.09, 0.07))
-	img.set_pixel(cx - 5, cy - 11, Color(0.90, 0.85, 0.74))
-	img.set_pixel(cx + 3, cy - 11, Color(0.90, 0.85, 0.74))
-	_fill_rect(img, cx - 3, cy - 5, 6, 1, Color(0.46, 0.28, 0.24))
-	# Damp rescued photo folder gripped on counter
-	_draw_shaded_box(img, cx + 11, cy + 15, 18, 9, Color(0.76, 0.68, 0.52), lamp_pos)
-	_fill_rect(img, cx + 14, cy + 17, 10, 4, Color(0.48, 0.40, 0.30))
-
-
-# --- Low-Level Shaded Pixel Helpers ---
-
-static func _draw_rain_vent(img: Image, rx: int, ry: int, rw: int, rh: int) -> void:
-	for y in range(ry, ry + rh):
-		for x in range(rx, rx + rw):
-			var grad: float = float(y - ry) / float(maxi(rh, 1))
-			var col: Color = Color(0.14 + grad * 0.06, 0.19 + grad * 0.08, 0.24 + grad * 0.10)
-			# Diagonal rain streaks outside the basement grating
-			if (x + y * 2) % 9 == 0 and _hash(x, y) > 0.35:
-				col = col.lightened(0.28)
-			img.set_pixel(x, y, col)
-	# Heavy iron bars
-	for bx in range(rx + 6, rx + rw, 7):
-		_fill_rect(img, bx, ry, 2, rh, Color(0.06, 0.065, 0.068))
-		_fill_rect(img, bx + 1, ry, 1, rh, Color(0.15, 0.16, 0.17))
-	_draw_rect_outline(img, rx, ry, rw, rh, Color(0.05, 0.055, 0.055))
-	_fill_rect(img, rx + 1, ry + rh - 2, rw - 2, 2, Color(0.22, 0.25, 0.27))
-
-
-static func _draw_filing_cabinet(img: Image, rx: int, ry: int, rw: int, rh: int, lamp_pos: Vector2) -> void:
-	_draw_shaded_box(img, rx, ry, rw, rh, Color(0.16, 0.18, 0.17), lamp_pos)
-	var drawer_h: int = 15
-	for d in range(4):
-		var dy: int = ry + 3 + d * (drawer_h + 1)
-		if dy + drawer_h >= ry + rh:
-			break
-		_draw_shaded_box(img, rx + 3, dy, rw - 6, drawer_h - 1, Color(0.20, 0.22, 0.21), lamp_pos)
-		# Brass index card holder & drawer pull
-		_fill_rect(img, rx + rw / 2 - 6, dy + 3, 12, 4, Color(0.60, 0.50, 0.28))
-		_fill_rect(img, rx + rw / 2 - 4, dy + 4, 8, 2, Color(0.84, 0.80, 0.68))
-		_fill_rect(img, rx + rw / 2 - 5, dy + 9, 10, 2, Color(0.42, 0.38, 0.30))
-
-
-static func _draw_shaded_box(img: Image, rx: int, ry: int, rw: int, rh: int, base: Color, lamp_pos: Vector2) -> void:
-	var w: int = img.get_width()
-	var h: int = img.get_height()
-	for y in range(ry, ry + rh):
-		if y < 0 or y >= h:
-			continue
-		for x in range(rx, rx + rw):
-			if x < 0 or x >= w:
-				continue
-			var c: Color = base
-			if y == ry:
-				c = base.lightened(0.22)
-			elif x == rx:
-				c = base.lightened(0.08)
-			elif y == ry + rh - 1 or x == rx + rw - 1:
-				c = base.darkened(0.32)
+	for y in range(h):
+		var left_x: int = 4 + ((y / 5) % 2) * 3 + (y / 18)
+		for x in range(left_x, w):
+			var col: Color = T.AGED_PARCHMENT_MID
+			if x == left_x or y < 3 or y >= h - 3 or x >= w - 3:
+				col = T.ARCHIVAL_PAPER
+			elif y < 26:
+				col = T.CARDBOARD_TAUPE
+			elif y < 48:
+				col = T.MAHOGANY_SHADOW if ((x % 14) < 8) else T.PLUM_UMBER
 			else:
-				var shade: float = float(y - ry) / float(maxi(rh, 1)) * 0.14
-				c = base.darkened(shade)
-			img.set_pixel(x, y, _apply_lamp_light(c, Vector2(float(x), float(y)), lamp_pos, 108.0, x, y))
+				col = T.WALNUT_MID
+			img.set_pixel(x, y, col)
+
+	# 5-ring banner
+	_fill_rect(img, 48, 8, 48, 12, T.ARCHIVAL_PAPER)
+	for r in range(5):
+		_draw_circle_outline(img, 58 + r * 7, 14, 2, T.PLUM_UMBER)
+	# Masked workers behind fence on left
+	for i in range(3):
+		var wx: int = 18 + i * 9
+		_fill_rect(img, wx - 2, 34, 5, 5, T.OCHRE_SAND)
+		_fill_rect(img, wx - 2, 37, 5, 2, T.ARCHIVAL_PAPER)
+		_fill_rect(img, wx - 3, 40, 7, 22, T.PLUM_UMBER)
+	# Two white-suited elites toasting on right
+	for ox in [66, 88]:
+		_fill_rect(img, ox - 4, 30, 8, 8, T.OCHRE_SAND)
+		_fill_rect(img, ox - 5, 27, 10, 3, T.PLUM_UMBER)
+		_fill_rect(img, ox - 8, 39, 16, 25, T.ARCHIVAL_PAPER)
+		_fill_rect(img, ox - 2, 39, 4, 14, T.MAHOGANY_SHADOW)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache["photo_cuenca"] = tex
+	return tex
 
 
-static func _draw_ellipse(
-	img: Image,
-	cx: int,
-	cy: int,
-	rx: int,
-	ry: int,
-	base: Color,
-	lamp_pos: Vector2,
-	use_lamp: bool
-) -> void:
-	var w: int = img.get_width()
-	var h: int = img.get_height()
-	for y in range(cy - ry, cy + ry + 1):
-		if y < 0 or y >= h:
-			continue
-		for x in range(cx - rx, cx + rx + 1):
-			if x < 0 or x >= w:
-				continue
-			var nx: float = float(x - cx) / float(maxi(rx, 1))
-			var ny: float = float(y - cy) / float(maxi(ry, 1))
-			var dist_sq: float = nx * nx + ny * ny
-			if dist_sq <= 1.0:
-				# Spherical directional shading from top-center tungsten lamp
-				var nz: float = sqrt(maxf(0.0, 1.0 - dist_sq))
-				var light_dir: Vector3 = Vector3(0.12, -0.68, 0.72).normalized()
-				var ndotl: float = clampf(nx * light_dir.x + ny * light_dir.y + nz * light_dir.z, 0.0, 1.0)
-				var dither: float = (_bayer(x, y) - 0.5) * 0.08
-				var factor: float = clampf(0.55 + ndotl * 0.55 + dither, 0.42, 1.18)
-				var shaded: Color = Color(
-					clampf(base.r * factor, 0.0, 1.0),
-					clampf(base.g * factor, 0.0, 1.0),
-					clampf(base.b * factor, 0.0, 1.0),
-					1.0
-				)
-				if use_lamp:
-					shaded = _apply_lamp_light(shaded, Vector2(float(x), float(y)), lamp_pos, 108.0, x, y)
-				img.set_pixel(x, y, shaded)
+static func create_photo_rebelion_86() -> ImageTexture:
+	if _cache.has("photo_rebelion_86"):
+		return _cache["photo_rebelion_86"] as ImageTexture
+
+	var w: int = 108
+	var h: int = 69
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.0, 0.0, 0.0, 0.0))
+
+	# Singed/burned right corner diagonal
+	for y in range(h):
+		var right_x: int = w - 1
+		if y < 18:
+			right_x = w - 1 - (18 - y)
+		for x in range(0, right_x):
+			var col: Color = T.MIDNIGHT_SLATE
+			if x < 3 or y < 3 or y >= h - 3 or x >= right_x - 2:
+				col = T.PLUM_UMBER if (x >= right_x - 3 and y < 20) else T.ARCHIVAL_PAPER
+			elif y < 30:
+				col = T.CARDBOARD_TAUPE if _bayer(x, y) > 0.4 else T.WALNUT_MID
+			elif y < 48:
+				col = T.MAHOGANY_SHADOW
+			else:
+				col = T.PLUM_UMBER
+			img.set_pixel(x, y, col)
+
+	# Factory gate & propaganda banner
+	_fill_rect(img, 18, 12, 64, 10, T.ARCHIVAL_PAPER)
+	_fill_rect(img, 22, 16, 56, 2, T.PLUM_UMBER)
+	# Patrol silhouettes
+	for px in [30, 52, 74]:
+		_fill_rect(img, px - 4, 26, 8, 3, T.ABYSSAL_INK)
+		_fill_rect(img, px - 3, 29, 6, 6, T.AGED_PARCHMENT_MID)
+		_fill_rect(img, px - 6, 36, 12, 22, T.MIDNIGHT_SLATE)
+	# Blue foreman helmet on ground beside dark puddle
+	_draw_filled_ellipse(img, 28, 60, 10, 3, T.ABYSSAL_INK)
+	_draw_filled_ellipse(img, 24, 56, 5, 3, T.CLEAR_ZONE_BLUE)
+	_fill_rect(img, 19, 57, 10, 2, T.RESERVE_NAVY)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache["photo_rebelion_86"] = tex
+	return tex
 
 
-static func _apply_lamp_light(base: Color, pos: Vector2, lamp_pos: Vector2, radius: float, x: int, y: int) -> Color:
-	var d: float = pos.distance_to(lamp_pos) / maxf(radius, 1.0)
-	var falloff: float = clampf(1.0 - d * d * 0.72, 0.28, 1.0)
-	var bayer: float = (_bayer(x, y) - 0.5) * 0.045
-	var intensity: float = clampf(falloff + bayer, 0.24, 1.12)
-	var warm_boost: float = clampf((1.0 - d) * 0.16, 0.0, 0.16)
-	return Color(
-		clampf(base.r * intensity + warm_boost * 0.95, 0.0, 1.0),
-		clampf(base.g * intensity + warm_boost * 0.72, 0.0, 1.0),
-		clampf(base.b * intensity + warm_boost * 0.34, 0.0, 1.0),
-		base.a
-	)
+static func create_photo_back_fallback() -> ImageTexture:
+	if _cache.has("photo_back_fb"):
+		return _cache["photo_back_fb"] as ImageTexture
+	var img: Image = Image.create(108, 69, false, Image.FORMAT_RGBA8)
+	img.fill(T.AGED_PARCHMENT_MID)
+	_draw_rect_outline(img, 0, 0, 108, 69, T.PLUM_UMBER)
+	_draw_filled_ellipse(img, 86, 52, 14, 10, T.CARDBOARD_TAUPE)
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache["photo_back_fb"] = tex
+	return tex
+
+
+# ==============================================================================
+# 4. PROLOGUE CINEMATIC FALLBACK FRAMES (480x270, 100% Endesga 32)
+# ==============================================================================
+
+static func create_prologue_frame(scene_id: String) -> ImageTexture:
+	var key: String = "prologue_" + scene_id
+	if _cache.has(key):
+		return _cache[key] as ImageTexture
+
+	var w: int = 480
+	var h: int = 270
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+
+	match scene_id:
+		"p1_water_crisis":
+			_paint_prologue_water_crisis(img, w, h)
+		"p2_unification_rosy":
+			_paint_prologue_rosy(img, w, h)
+		"p3_proletarian_offer":
+			_paint_prologue_modulo(img, w, h)
+		"p4_nobody_power":
+			_paint_prologue_towers(img, w, h)
+		_:
+			_paint_prologue_basement_cut(img, w, h)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
+static func _paint_prologue_water_crisis(img: Image, w: int, h: int) -> void:
+	# 2042-2062: Parched dam sky, dying server racks on left, water queue on right
+	for y in range(h):
+		for x in range(w):
+			var b: float = _bayer(x, y)
+			var col: Color = T.ABYSSAL_INK
+			if y < 115:
+				var sky_t: float = float(y) / 115.0 + (b - 0.5) * 0.16
+				if sky_t < 0.35:
+					col = T.RUST_SIENNA
+				elif sky_t < 0.72:
+					col = T.TERRACOTTA_LIGHT
+				else:
+					col = T.OCHRE_SAND
+			elif y < 168:
+				col = T.MAHOGANY_SHADOW if (x % 24 > 3) else T.PLUM_UMBER
+			else:
+				col = T.PLUM_UMBER if ((x + y) % 19 > 2) else T.ABYSSAL_INK
+			img.set_pixel(x, y, col)
+
+	# Parched sun
+	_draw_filled_ellipse(img, 360, 48, 22, 22, T.LAMP_HIGHLIGHT)
+	_draw_filled_ellipse(img, 360, 48, 16, 16, T.SPECULAR_WHITE)
+
+	# Dead AI server monoliths on left (unplugged, dark indigo with last dead red LEDs)
+	for i in range(4):
+		var sx: int = 34 + i * 38
+		_draw_box_bevel(img, sx, 44 + (i % 2) * 14, 30, 126, T.MIDNIGHT_SLATE, T.GUNMETAL_MID, T.ABYSSAL_INK)
+		for row in range(8):
+			_fill_rect(img, sx + 5, 56 + (i % 2) * 14 + row * 12, 20, 4, T.ABYSSAL_INK)
+			if i == 3 and row == 2:
+				_fill_rect(img, sx + 22, 57 + (i % 2) * 14 + row * 12, 3, 2, T.DESTROY_VERMILION)
+
+	# Empty dam sluice & water queue silhouettes on right
+	_fill_rect(img, 200, 95, 250, 74, T.CABINET_INDIGO)
+	for g in range(6):
+		_fill_rect(img, 218 + g * 38, 112, 22, 54, T.ABYSSAL_INK)
+	for p in range(9):
+		var px: int = 230 + p * 22
+		_draw_filled_ellipse(img, px, 150, 4, 4, T.ABYSSAL_INK)
+		_fill_rect(img, px - 4, 155, 8, 22, T.ABYSSAL_INK)
+		_fill_rect(img, px + 4, 162, 5, 9, T.CLEAR_ZONE_BLUE) # jerrycan
+
+
+static func _paint_prologue_rosy(img: Image, w: int, h: int) -> void:
+	# 2068 Propaganda "Color de Rosas": radiant dome, rosy sky, golden Cinco Anillos
+	for y in range(h):
+		for x in range(w):
+			var dist: float = Vector2(float(x - 240), float(y - 84)).length() / 220.0
+			var b: float = _bayer(x, y)
+			var t: float = dist + (b - 0.5) * 0.14
+			var col: Color
+			if y > 165:
+				col = T.CLEAR_ZONE_BLUE if ((x + y * 2) % 16 > 4) else T.RESERVE_NAVY
+			elif t < 0.25:
+				col = T.LAMP_HIGHLIGHT
+			elif t < 0.50:
+				col = T.CORAL_FLUSH
+			elif t < 0.78:
+				col = T.PROPAGANDA_ROSE
+			else:
+				col = T.BRUISED_VIOLET
+			img.set_pixel(x, y, col)
+
+	# Glass Clear Zone dome silhouette on horizon
+	_draw_filled_ellipse(img, 240, 168, 128, 72, T.CLEAR_ZONE_BLUE)
+	_draw_filled_ellipse(img, 240, 168, 122, 66, T.GLASS_CYAN)
+	# White spire towers inside dome
+	for tx in [190, 214, 240, 266, 290]:
+		var th: int = 54 if tx == 240 else 36
+		_fill_rect(img, tx - 8, 168 - th, 16, th, T.SPECULAR_WHITE)
+		_fill_rect(img, tx + 2, 168 - th, 6, th, T.COLD_SILVER)
+
+	# Giant golden Cinco Anillos hovering over propaganda sky
+	for r_idx in range(5):
+		var rx: int = 168 + r_idx * 36
+		var ry: int = 58 + (r_idx % 2) * 16
+		_draw_circle_outline(img, rx + 2, ry + 2, 20, T.PLUM_UMBER)
+		_draw_circle_outline(img, rx, ry, 20, T.LAMP_HIGHLIGHT)
+		_draw_circle_outline(img, rx, ry, 19, T.TUNGSTEN_AMBER)
+
+
+static func _paint_prologue_modulo(img: Image, w: int, h: int) -> void:
+	# 2094 Módulo 9B: foggy ochre smog foreground, glowing blue Clear Zone far away
+	for y in range(h):
+		for x in range(w):
+			var b: float = _bayer(x, y)
+			var col: Color = T.MIDNIGHT_SLATE
+			if y < 130:
+				var fog: float = float(y) / 130.0 + (b - 0.5) * 0.16
+				if fog < 0.35:
+					col = T.MIDNIGHT_SLATE
+				elif fog < 0.70:
+					col = T.CABINET_INDIGO
+				else:
+					col = T.GUNMETAL_MID
+			else:
+				col = T.ABYSSAL_INK
+			img.set_pixel(x, y, col)
+
+	# Distant Clear Zone glowing dome on far right horizon
+	_draw_filled_ellipse(img, 392, 134, 58, 30, T.CLEAR_ZONE_BLUE)
+	_draw_filled_ellipse(img, 392, 134, 46, 22, T.GLASS_CYAN)
+
+	# Grimy concrete housing blocks of Módulo 9B on left & center
+	var blocks: Array = [[12, 36, 78, 144], [96, 52, 72, 128], [176, 68, 66, 112], [250, 86, 54, 94]]
+	for blk in blocks:
+		var bx: int = int(blk[0])
+		var by: int = int(blk[1])
+		var bw: int = int(blk[2])
+		var bh: int = int(blk[3])
+		_draw_box_bevel(img, bx, by, bw, bh, T.MIDNIGHT_SLATE, T.GUNMETAL_MID, T.ABYSSAL_INK)
+		for wy in range(by + 10, by + bh - 12, 14):
+			for wx in range(bx + 8, bx + bw - 10, 14):
+				var lit: bool = ((wx * 7 + wy * 13) % 5 == 0)
+				_fill_rect(img, wx, wy, 7, 7, T.TUNGSTEN_AMBER if lit else T.ABYSSAL_INK)
+
+	# Rinaldi handing over the archival pass letter in foreground
+	_draw_filled_ellipse(img, 188, 126, 10, 12, T.ABYSSAL_INK)
+	_fill_rect(img, 172, 139, 32, 46, T.ABYSSAL_INK)
+	_draw_filled_ellipse(img, 272, 128, 10, 12, T.ABYSSAL_INK)
+	_fill_rect(img, 256, 141, 32, 44, T.ABYSSAL_INK)
+	# Glowing archival pass letter between them
+	_draw_box_bevel(img, 214, 136, 30, 18, T.ARCHIVAL_PAPER, T.SPECULAR_WHITE, T.PLUM_UMBER)
+	_fill_rect(img, 226, 142, 6, 6, T.DESTROY_VERMILION)
+
+
+static func _paint_prologue_towers(img: Image, w: int, h: int) -> void:
+	# Un Don Nadie: tiny silhouette surrounded by skyscraper stacks of archive boxes
+	for y in range(h):
+		for x in range(w):
+			var dist: float = absf(float(x - 240)) / 180.0
+			var b: float = _bayer(x, y)
+			var col: Color = T.ABYSSAL_INK
+			if dist + (b - 0.5) * 0.18 < 0.25:
+				col = T.SUBSUELO_TEAL
+			elif dist + (b - 0.5) * 0.18 < 0.55:
+				col = T.MIDNIGHT_SLATE
+			img.set_pixel(x, y, col)
+
+	# Towering stacks of numbered archive crates left & right
+	for side in [-1, 1]:
+		for col_idx in range(3):
+			var cx: int = 240 + side * (58 + col_idx * 58) - 24
+			for row in range(8):
+				var cy: int = 12 + row * 22
+				_draw_box_bevel(img, cx, cy, 48, 20, T.MAHOGANY_SHADOW, T.WALNUT_MID, T.PLUM_UMBER)
+				_fill_rect(img, cx + 14, cy + 7, 20, 6, T.ARCHIVAL_PAPER)
+				_fill_rect(img, cx + 17, cy + 9, 14, 2, T.PLUM_UMBER)
+
+	# Single shaft of amber tungsten light down center onto small silhouette
+	for y in range(0, 175):
+		var half_w: int = 8 + y / 4
+		for x in range(240 - half_w, 240 + half_w):
+			if x >= 0 and x < w and _bayer(x, y) > 0.45:
+				img.set_pixel(x, y, T.TUNGSTEN_AMBER if y < 60 else T.OCHRE_SAND)
+
+	# Tiny protagonist figure at bottom center holding a stamp
+	_draw_filled_ellipse(img, 240, 126, 7, 8, T.ABYSSAL_INK)
+	_fill_rect(img, 232, 135, 16, 36, T.ABYSSAL_INK)
+
+
+static func _paint_prologue_basement_cut(img: Image, w: int, h: int) -> void:
+	# Hard cut to Subsuelo B: dark concrete chamber, single tungsten bulb over empty desk
+	var lamp_pos: Vector2 = Vector2(240.0, 44.0)
+	for y in range(h):
+		for x in range(w):
+			var d: float = Vector2(float(x), float(y)).distance_to(lamp_pos) / 145.0
+			var b: float = _bayer(x, y)
+			var s: float = (1.0 - d) + (b - 0.5) * 0.22
+			var col: Color = T.ABYSSAL_INK
+			if s > 0.72:
+				col = T.CABINET_INDIGO
+			elif s > 0.42:
+				col = T.MIDNIGHT_SLATE
+			img.set_pixel(x, y, col)
+
+	# Hanging wire & glowing single bulb
+	_fill_rect(img, 239, 0, 2, 34, T.GUNMETAL_MID)
+	_fill_rect(img, 230, 34, 20, 6, T.PINE_SHADOW)
+	_draw_filled_ellipse(img, 240, 44, 6, 5, T.LAMP_HIGHLIGHT)
+	_draw_filled_ellipse(img, 240, 44, 3, 2, T.SPECULAR_WHITE)
+
+	# Empty wooden desk lit in center with 3 tiny colored stamps & leather notebook
+	_draw_box_bevel(img, 118, 124, 244, 48, T.MAHOGANY_SHADOW, T.WALNUT_MID, T.PLUM_UMBER)
+	_draw_box_bevel(img, 146, 134, 28, 30, T.PLUM_UMBER, T.WALNUT_MID, T.ABYSSAL_INK)
+	_fill_rect(img, 308, 134, 12, 12, T.EXHIBIT_GREEN)
+	_fill_rect(img, 324, 134, 12, 12, T.RESERVE_NAVY)
+	_fill_rect(img, 340, 134, 12, 12, T.DESTROY_VERMILION)
+
+
+# ==============================================================================
+# 5. PROCEDURAL STAIRS TRANSITION FALLBACK (240x135, 8 frames, Endesga 32)
+# ==============================================================================
+
+static func create_stairs_frame(frame_idx: int) -> ImageTexture:
+	var f: int = clampi(frame_idx, 0, 7)
+	var key: String = "stairs_fb_%d" % f
+	if _cache.has(key):
+		return _cache[key] as ImageTexture
+
+	var w: int = 240
+	var h: int = 135
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var flick_on: bool = (f != 3 and f != 6)
+	var lamp_pos: Vector2 = Vector2(120.0, 16.0)
+
+	# Concrete stairwell walls with flickering overhead tungsten bulb
+	for y in range(h):
+		for x in range(w):
+			var d: float = Vector2(float(x), float(y)).distance_to(lamp_pos) / (112.0 if flick_on else 56.0)
+			var b: float = _bayer(x, y)
+			var s: float = (1.0 - d) + (b - 0.5) * 0.20
+			var col: Color = T.ABYSSAL_INK
+			if s > 0.65:
+				col = T.CABINET_INDIGO
+			elif s > 0.35:
+				col = T.MIDNIGHT_SLATE
+			img.set_pixel(x, y, col)
+
+	# Concrete descending steps (diagonal left-top to right-bottom)
+	for step in range(9):
+		var sx: int = 16 + step * 24
+		var sy: int = 24 + step * 12
+		_draw_box_bevel(img, sx, sy, 26, h - sy, T.GUNMETAL_MID, T.STEEL_LIGHT, T.ABYSSAL_INK)
+
+	# Hanging bulb
+	_fill_rect(img, 119, 0, 2, 12, T.GUNMETAL_MID)
+	_fill_rect(img, 115, 12, 10, 4, T.LAMP_HIGHLIGHT if flick_on else T.MAHOGANY_SHADOW)
+
+	# Silhouette walking down the stairs
+	var px: int = 44 + f * 22
+	var py: int = 20 + f * 11
+	_draw_filled_ellipse(img, px, py - 10, 5, 6, T.ABYSSAL_INK)
+	_fill_rect(img, px - 6, py - 3, 12, 18, T.ABYSSAL_INK)
+	var leg_a: int = -3 if (f % 2 == 0) else 3
+	_fill_rect(img, px - 4 + leg_a, py + 15, 4, 12, T.ABYSSAL_INK)
+	_fill_rect(img, px + 1 - leg_a, py + 15, 4, 12, T.ABYSSAL_INK)
+
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
+# ==============================================================================
+# 6. DESK POV FALLBACK (480x270, 100% Endesga 32)
+# ==============================================================================
+
+static func create_desk_pov_fallback() -> ImageTexture:
+	if _cache.has("desk_pov_fb"):
+		return _cache["desk_pov_fb"] as ImageTexture
+	var w: int = 480
+	var h: int = 270
+	var img: Image = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	# Wall top (y=0..64)
+	_fill_rect(img, 0, 0, w, 64, T.MIDNIGHT_SLATE)
+	_fill_rect(img, 0, 62, w, 3, T.ABYSSAL_INK)
+	# Wooden desk (y=65..270)
+	for y in range(65, h):
+		var col: Color = T.MAHOGANY_SHADOW if ((y / 14) % 2 == 0) else T.PLUM_UMBER
+		if y % 14 == 0:
+			col = T.ABYSSAL_INK
+		elif y % 14 == 1:
+			col = T.WALNUT_MID
+		_fill_rect(img, 0, y, w, 1, col)
+	# Green desk blotter mat
+	_draw_box_bevel(img, 60, 75, 304, 175, T.SUBSUELO_TEAL, T.WALNUT_MID, T.ABYSSAL_INK)
+	# Right stamp rack
+	_draw_box_bevel(img, 380, 86, 86, 158, T.MIDNIGHT_SLATE, T.GUNMETAL_MID, T.ABYSSAL_INK)
+	var tex: ImageTexture = ImageTexture.create_from_image(img)
+	_cache["desk_pov_fb"] = tex
+	return tex
+
+
+# ==============================================================================
+# LOW-LEVEL BINARY-ALPHA ENDESGA 32 PIXEL PRIMITIVES
+# ==============================================================================
+
+static func _put(img: Image, x: int, y: int, col: Color) -> void:
+	if x >= 0 and x < img.get_width() and y >= 0 and y < img.get_height():
+		img.set_pixel(x, y, col)
 
 
 static func _fill_rect(img: Image, rx: int, ry: int, rw: int, rh: int, col: Color) -> void:
 	var w: int = img.get_width()
 	var h: int = img.get_height()
-	for y in range(ry, ry + rh):
-		if y < 0 or y >= h:
-			continue
-		for x in range(rx, rx + rw):
-			if x < 0 or x >= w:
-				continue
+	for y in range(maxi(0, ry), mini(h, ry + rh)):
+		for x in range(maxi(0, rx), mini(w, rx + rw)):
 			img.set_pixel(x, y, col)
 
 
@@ -673,39 +834,79 @@ static func _draw_rect_outline(img: Image, rx: int, ry: int, rw: int, rh: int, c
 	_fill_rect(img, rx + rw - 1, ry, 1, rh, col)
 
 
-static func _draw_circle_outline(img: Image, cx: int, cy: int, radius: int, col: Color) -> void:
+static func _draw_box_bevel(
+	img: Image, rx: int, ry: int, rw: int, rh: int,
+	fill_c: Color, light_c: Color, dark_c: Color
+) -> void:
+	_fill_rect(img, rx, ry, rw, rh, fill_c)
+	_fill_rect(img, rx, ry, rw, 1, light_c)
+	_fill_rect(img, rx, ry, 1, rh, light_c)
+	_fill_rect(img, rx, ry + rh - 1, rw, 1, dark_c)
+	_fill_rect(img, rx + rw - 1, ry, 1, rh, dark_c)
+
+
+static func _draw_filled_ellipse(img: Image, cx: int, cy: int, rx: int, ry: int, col: Color) -> void:
 	var w: int = img.get_width()
 	var h: int = img.get_height()
+	for y in range(maxi(0, cy - ry), mini(h, cy + ry + 1)):
+		var ny: float = float(y - cy) / float(maxi(ry, 1))
+		for x in range(maxi(0, cx - rx), mini(w, cx + rx + 1)):
+			var nx: float = float(x - cx) / float(maxi(rx, 1))
+			if nx * nx + ny * ny <= 1.0:
+				img.set_pixel(x, y, col)
+
+
+static func _draw_shaded_ellipse(
+	img: Image, cx: int, cy: int, rx: int, ry: int,
+	mid_c: Color, light_c: Color, shadow_c: Color
+) -> void:
+	var w: int = img.get_width()
+	var h: int = img.get_height()
+	for y in range(maxi(0, cy - ry), mini(h, cy + ry + 1)):
+		var ny: float = float(y - cy) / float(maxi(ry, 1))
+		for x in range(maxi(0, cx - rx), mini(w, cx + rx + 1)):
+			var nx: float = float(x - cx) / float(maxi(rx, 1))
+			var d2: float = nx * nx + ny * ny
+			if d2 <= 1.0:
+				# Top-left lighting directional ramp
+				var light_dot: float = (-nx * 0.58 - ny * 0.58) + (_bayer(x, y) - 0.5) * 0.25
+				var col: Color = mid_c
+				if light_dot > 0.32:
+					col = light_c
+				elif light_dot < -0.25:
+					col = shadow_c
+				img.set_pixel(x, y, col)
+
+
+static func _draw_circle_outline(img: Image, cx: int, cy: int, radius: int, col: Color) -> void:
 	var steps: int = maxi(24, radius * 8)
 	for i in range(steps):
 		var a: float = TAU * float(i) / float(steps)
-		var px: int = cx + int(round(cos(a) * float(radius)))
-		var py: int = cy + int(round(sin(a) * float(radius)))
-		if px >= 0 and px < w and py >= 0 and py < h:
-			_blend_pixel(img, px, py, col)
+		_put(img, cx + int(round(cos(a) * float(radius))), cy + int(round(sin(a) * float(radius))), col)
 
 
-static func _blend_pixel(img: Image, x: int, y: int, src: Color) -> void:
-	if x < 0 or x >= img.get_width() or y < 0 or y >= img.get_height():
-		return
-	var dst: Color = img.get_pixel(x, y)
-	var a: float = src.a
-	var out: Color = Color(
-		dst.r * (1.0 - a) + src.r * a,
-		dst.g * (1.0 - a) + src.g * a,
-		dst.b * (1.0 - a) + src.b * a,
-		maxf(dst.a, a)
-	)
-	img.set_pixel(x, y, out)
+static func _draw_rain_vent(img: Image, rx: int, ry: int, rw: int, rh: int) -> void:
+	_fill_rect(img, rx, ry, rw, rh, T.CABINET_INDIGO)
+	for y in range(ry + 1, ry + rh - 1):
+		for x in range(rx + 1, rx + rw - 1):
+			if (x + y * 2) % 9 == 0:
+				_put(img, x, y, T.STEEL_LIGHT)
+	for bx in range(rx + 6, rx + rw, 7):
+		_fill_rect(img, bx, ry, 2, rh, T.ABYSSAL_INK)
+	_draw_rect_outline(img, rx, ry, rw, rh, T.ABYSSAL_INK)
+
+
+static func _draw_filing_cabinet(img: Image, rx: int, ry: int, rw: int, rh: int) -> void:
+	_draw_box_bevel(img, rx, ry, rw, rh, T.MIDNIGHT_SLATE, T.GUNMETAL_MID, T.ABYSSAL_INK)
+	for d in range(3):
+		var dy: int = ry + 3 + d * 17
+		if dy + 15 >= ry + rh:
+			break
+		_draw_box_bevel(img, rx + 3, dy, rw - 6, 15, T.CABINET_INDIGO, T.STEEL_LIGHT, T.ABYSSAL_INK)
+		_fill_rect(img, rx + rw / 2 - 6, dy + 3, 12, 4, T.ARCHIVAL_PAPER)
+		_fill_rect(img, rx + rw / 2 - 4, dy + 9, 8, 2, T.WALNUT_MID)
 
 
 static func _bayer(x: int, y: int) -> float:
 	var idx: int = (y & 3) * 4 + (x & 3)
 	return float(BAYER_4X4[idx]) / 16.0
-
-
-static func _hash(x: int, y: int) -> float:
-	var n: int = (x * 374761393 + y * 668265263) ^ 0x5bf03635
-	n = (n ^ (n >> 13)) * 1274126177
-	n = n ^ (n >> 16)
-	return float(n & 0xFFFF) / 65535.0

@@ -1,0 +1,44 @@
+{
+  "scenes": [
+    {
+      "id": "p1_water_crisis",
+      "sprite_path": "res://assets/sprites/prologue/scene_01_water_crisis.png",
+      "era_label": "2042 – 2062 · LA CRISIS HÍDRICA",
+      "title": "CUANDO EL AGUA VALÍA MÁS QUE EL SILICIO",
+      "text": "Entre 2042 y 2062, el colapso de las cuencas dulces desató guerras por cada embalse y expuso la sed insaciable de los centros de cómputo. Con el Tratado de Desconexión Total de 2062, toda inteligencia artificial fue apagada y desmantelada para siempre. Desde entonces, cada acta, cada sello y cada mentira sobre la tierra se escribe a mano humana.",
+      "mood": "warm_propaganda"
+    },
+    {
+      "id": "p2_unification_rosy",
+      "sprite_path": "res://assets/sprites/prologue/scene_02_unification_rosy.png",
+      "era_label": "2068 · PACTO DE GINEBRA-SUR",
+      "title": "UNA SOLA RAZA, UN SOLO DESTINO",
+      "text": "En 2068, los consorcios del Norte sellaron el Pacto de Ginebra-Sur, abolieron las fronteras y alzaron los Cinco Anillos sobre fuentes cristalinas. La propaganda promete veintiséis años de paz compartida y futuro sin divisiones. Bajo las cúpulas de las Zonas Claras el aire huele a lluvia limpia; afuera, la neblina sigue siendo ocre.",
+      "mood": "warm_propaganda"
+    },
+    {
+      "id": "p3_proletarian_offer",
+      "sprite_path": "res://assets/sprites/prologue/scene_03_proletarian_offer.png",
+      "era_label": "2094 · MÓDULO PERIFÉRICO 9B",
+      "title": "EL PASE DE RINALDI",
+      "text": "En tu departamento del Módulo 9B, Elena estira las monedas de la costura, Doña Marta calla el dolor de sus manos y Tomás tose cada madrugada por el smog. Cuando tu conocido Rinaldi te consigue de rebote un puesto en el Archivo Único, te promete sueldo fijo y la ilusión de llegar algún día a la Zona Clara. Tus amigos del barrio te advierten por lo bajo: ahí adentro mandan los acomodados.",
+      "mood": "proletarian_dusk"
+    },
+    {
+      "id": "p4_nobody_power",
+      "sprite_path": "res://assets/sprites/prologue/scene_04_nobody_power.png",
+      "era_label": "SUBSUELO B · EL PESO DE LA TINTA",
+      "title": "UN DON NADIE FRENTE AL PASADO",
+      "text": "No sos detective ni héroe: sos un don nadie con guardapolvo prestado y la heladera justa. Sin embargo, cada carpeta que sellás decide qué verdad recuerda la humanidad y cuál desaparece en el horno. Las clases pudientes de las Zonas Claras lo saben, y pronto deslizarán créditos limpios sobre tu mesa para comprar tu silencio.",
+      "mood": "tense_shadow"
+    },
+    {
+      "id": "p5_cut_to_basement",
+      "sprite_path": "res://assets/sprites/prologue/scene_05_cut_to_basement.png",
+      "era_label": "SEMANA 1 · AÑO 26 DE LA MANCOMUNIDAD",
+      "title": "BAJO UN SOLO FOQUITO",
+      "text": "Se corta la pantalla dorada de la plaza y el montacargas baja en seco hasta la humedad del Subsuelo B. Sobre la chapa fría te esperan el Manual de Verificación, tu Libreta física y tres sellos de goma: EXHIBIR, RESERVA SECRETA y DESTRUIR. Arranca la Semana 1.",
+      "mood": "cold_basement"
+    }
+  ]
+}

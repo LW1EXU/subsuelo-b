@@ -3,12 +3,14 @@ extends Node
 ## Guarantees zero repeats across a campaign, narrative anchor ordering,
 ## randomized pool shuffling, and topological figure dependency checks.
 
+const PROLOGUE_PATH: String = "res://data/prologue.json"
 const MANUAL_PATH: String = "res://data/manual.json"
 const FIGURES_PATH: String = "res://data/figures.json"
 const CASES_DIR: String = "res://data/cases/"
 
 var used_case_ids: Dictionary = {}
 
+var _prologue: Array[Dictionary] = []
 var _manual: Dictionary = {}
 var _figures: Array[Dictionary] = []
 var _figures_by_id: Dictionary = {}
@@ -25,6 +27,7 @@ func _ready() -> void:
 
 
 func reload_all_data() -> void:
+	_prologue.clear()
 	_manual.clear()
 	_figures.clear()
 	_figures_by_id.clear()
@@ -33,6 +36,7 @@ func reload_all_data() -> void:
 	_case_load_order.clear()
 	_week_openings.clear()
 
+	_load_prologue()
 	_load_manual()
 	_load_figures()
 	_load_case_packs()
@@ -171,6 +175,15 @@ func build_week_queue(week_num: int, max_cases: int = 5) -> Array[Dictionary]:
 	return queue
 
 
+func get_prologue() -> Array[Dictionary]:
+	if _prologue.is_empty():
+		_load_prologue()
+	var out: Array[Dictionary] = []
+	for scene in _prologue:
+		out.append(scene.duplicate(true))
+	return out
+
+
 func get_manual() -> Dictionary:
 	return _manual.duplicate(true)
 
@@ -280,6 +293,20 @@ func _load_json_file(path: String) -> Variant:
 	if parsed == null:
 		push_error("CaseDeck: Invalid JSON syntax in '%s'." % path)
 	return parsed
+
+
+func _load_prologue() -> void:
+	var parsed: Variant = _load_json_file(PROLOGUE_PATH)
+	var raw_list: Array = []
+	if typeof(parsed) == TYPE_ARRAY:
+		raw_list = parsed as Array
+	elif typeof(parsed) == TYPE_DICTIONARY:
+		var d: Dictionary = parsed as Dictionary
+		if d.has("scenes") and typeof(d["scenes"]) == TYPE_ARRAY:
+			raw_list = d["scenes"] as Array
+	for item in raw_list:
+		if typeof(item) == TYPE_DICTIONARY:
+			_prologue.append((item as Dictionary).duplicate(true))
 
 
 func _load_manual() -> void:
